@@ -2,7 +2,7 @@ name: LEMS Pages
 on:
   push:
     branches: [main]
-    paths: ['src/frontend/**', 'database/sample.json', '.github/workflows/pages.yml']
+    paths: ['src/frontend/**', 'database/sample.json', 'database/mysql/01_schema.sql', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
