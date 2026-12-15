@@ -1,0 +1,59 @@
+test_account_change_and_disable (test_accounts_tzt.AccountTests.test_account_change_and_disable) ... ok
+test_cross_room_write_denied (test_accounts_tzt.AccountTests.test_cross_room_write_denied) ... ok
+test_grant_revoke_and_room_crud (test_accounts_tzt.AccountTests.test_grant_revoke_and_room_crud) ... ok
+test_login_expiry_and_logout (test_accounts_tzt.AccountTests.test_login_expiry_and_logout) ... ok
+test_password_rotation_and_validation (test_accounts_tzt.AccountTests.test_password_rotation_and_validation) ... ok
+test_two_operators_one_confirmation (test_accounts_tzt.AccountTests.test_two_operators_one_confirmation) ... ok
+test_authorized_queries (test_alarm_member03.AlarmTests.test_authorized_queries) ... ok
+test_constraints (test_alarm_member03.AlarmTests.test_constraints) ... ok
+test_revocation (test_alarm_member03.AlarmTests.test_revocation) ... ok
+test_snapshot_and_counts (test_alarm_member03.AlarmTests.test_snapshot_and_counts) ... ok
+test_alarm_window (test_api.ApiTests.test_alarm_window) ... ok
+test_confirm_once_and_close (test_api.ApiTests.test_confirm_once_and_close) ... ok
+test_devices_and_snapshot (test_api.ApiTests.test_devices_and_snapshot) ... ok
+test_history_and_device_scope (test_api.ApiTests.test_history_and_device_scope) ... ok
+test_incomplete_metrics_roll_back (test_api.ApiTests.test_incomplete_metrics_roll_back) ... ok
+test_scope (test_api.ApiTests.test_scope) ... ok
+test_seven_samples (test_api.ApiTests.test_seven_samples) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 25.286s
+
+OK
+8.0.43
+01_schema.sql
+01_init_data_tzt.sql
+8.0.43 1 4 4 5
+01_报警初始化_zsy.sql
+02_报警增删改查_zsy.sql
+3 32.0
+1
+2 1 1 现场复核完成
+07_分设备报警统计_zsy.sql
+D001 1
+D002 0
+D003 0
+08_未关闭报警查询_zsy.sql
+2 D001 1797213780000 31.4 30.0 1797213900000 None
+09_报警处置历史_zsy.sql
+1 1797213660000 31.2 30.0 管理员 管理员 现场已复核
+2 1797213780000 31.4 30.0 None None
+03_约束反例_zsy.sql
+1 1062
+2 1062
+3 1452
+4 3819
+5 3819
+6 3819
+7 3819
+8 3819
+9 3819
+04_索引对比_zsy.sql
+zsy.alarm_events analyze status OK
+10002 1
+-> Filter: (alarm_events.closed_at is null)  (cost=123 rows=507) (actual time=6.79..6.79 rows=1 loops=1)
+    -> Index lookup on alarm_events using rule_id (rule_id=1)  (cost=123 rows=5070) (actual time=0.39..6.56 rows=10002 loops=1)
+
+zsy.alarm_events analyze status OK
+-> Filter: (alarm_events.closed_at is null)  (cost=1.06 rows=1) (actual time=0.018..0.0212 rows=1 loops=1)
+    -> Covering index lookup on alarm_events using idx_rule_closed_time (rule_id=1, closed_at=NULL)  (cost=1.06 rows=1) (actual time=0.0167..0.0198 rows=1 loops=1)

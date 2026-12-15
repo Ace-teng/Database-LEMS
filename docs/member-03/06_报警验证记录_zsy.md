@@ -32,4 +32,4 @@ python -m pip install -r src/backend/requirements.txt "httpx==0.28.1"
 python -X utf8 -m unittest discover -s tests -v
 ```
 
-本机默认 GBK 读取 UTF-8 样例会失败，使用 -X utf8 可复现通过结果。当前 Starlette 对 httpx 测试客户端给出弃用提示。未测试正式 MySQL 约束、IoTDB 写入、页面与两库一致性或索引性能。
+本机默认 GBK 读取 UTF-8 样例会失败，使用 -X utf8 可复现通过结果。当前 Starlette 对 httpx 测试客户端给出弃用提示。以上为首次 SQLite 记录。后续两种数据库各 17 项回归结果见 [MySQL 与索引实验](10_MySQL与索引实验_zsy.md)。
