@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="一次采样如何变成可追溯的报警" id="tzt-08">
+    <mxGraphModel pageWidth="1400" pageHeight="900" grid="1" gridSize="10" page="1" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tzt-label2" value="LEMS     /     校园实验室环境监测系统                                     08     ·     1 号   tzt" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;fontColor=#146F68;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="56" y="25" width="1270" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-label3" value="一次采样如何变成可追溯的报警" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;fontColor=#17334C;fontSize=35;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="70" width="1290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-label4" value="A101  ·  D001    /    温度上限 30.0 °C    /    同一规则连续超限只记一次事件" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;fontColor=#435C70;fontSize=19;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="55" y="137" width="1280" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-input" value="&lt;b style=&quot;font-size:22px;color:#183C58&quot;&gt;网页 / 模拟器&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;设备号、时间&lt;br&gt;温度、湿度&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F5F8FC;strokeColor=#9BB3C9;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="55" y="212" width="295" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-check" value="&lt;b style=&quot;font-size:22px;color:#12685D&quot;&gt;1   核对采样&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;检查身份、房间与设备&lt;br&gt;核对时间及重复提交&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E9F7F3;strokeColor=#55A596;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="552" y="212" width="296" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-finish" value="&lt;b style=&quot;font-size:22px;color:#12685D&quot;&gt;2   处理读数&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;写入温湿度&lt;br&gt;判断温度上限与恢复&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E9F7F3;strokeColor=#55A596;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="212" width="295" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-rooms" value="&lt;b style=&quot;font-size:22px;color:#183C58&quot;&gt;D1   关系库&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;用户、授权、设备&lt;br&gt;指标与报警规则&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F5F8FC;strokeColor=#9BB3C9;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="55" y="438" width="295" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-event" value="&lt;b style=&quot;font-size:22px;color:#183C58&quot;&gt;D2   关系库&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;任务进度、报警事件&lt;br&gt;触发上限及处置记录&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F5F8FC;strokeColor=#9BB3C9;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="552" y="438" width="296" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-series" value="&lt;b style=&quot;font-size:22px;color:#89560D&quot;&gt;D3   时序数据&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;IoTDB 待联调&lt;br&gt;实测使用 samples&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFF8EC;strokeColor=#D6A75E;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="438" width="295" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-actor" value="&lt;b style=&quot;font-size:22px;color:#183C58&quot;&gt;教师 / 管理员&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;教师查询交接信息&lt;br&gt;管理员可接手和关闭&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F5F8FC;strokeColor=#9BB3C9;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="55" y="683" width="295" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-read" value="&lt;b style=&quot;font-size:22px;color:#12685D&quot;&gt;3   查询与处置&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;按授权范围读取&lt;br&gt;已确认且恢复才可关闭&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E9F7F3;strokeColor=#55A596;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="552" y="683" width="296" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-result" value="&lt;b style=&quot;font-size:22px;color:#183C58&quot;&gt;交接页面&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;曲线、报警、处理人&lt;br&gt;备注与处理时间&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F5F8FC;strokeColor=#9BB3C9;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="683" width="295" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-e14" value="凭据与采样" edge="1" parent="1" source="tzt-input" target="tzt-check" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-e15" value="合法的新读数" edge="1" parent="1" source="tzt-check" target="tzt-finish" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-e16" value="权限与配置" edge="1" parent="1" source="tzt-rooms" target="tzt-check" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=0.5;exitY=0;entryX=0.25;entryY=1;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="202.5" y="392" />
+              <mxPoint x="626" y="392" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tzt-e17" value="原始读数" edge="1" parent="1" source="tzt-finish" target="tzt-series" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-e18" value="事件与进度" edge="1" parent="1" source="tzt-finish" target="tzt-event" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=0.16;exitY=1;entryX=0.76;entryY=0;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1097" y="391" />
+              <mxPoint x="777" y="391" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tzt-e19" value="授权范围" edge="1" parent="1" source="tzt-rooms" target="tzt-read" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=0.5;exitY=1;entryX=0;entryY=0.15;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="202.5" y="602" />
+              <mxPoint x="490" y="602" />
+              <mxPoint x="490" y="702.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tzt-e20" value="请求与备注" edge="1" parent="1" source="tzt-actor" target="tzt-read" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-e21" value="事件与处置" edge="1" parent="1" source="tzt-event" target="tzt-read" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-e22" value="曲线" edge="1" parent="1" source="tzt-series" target="tzt-read" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=0.5;exitY=1;entryX=1;entryY=0.15;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1197.5" y="602" />
+              <mxPoint x="910" y="602" />
+              <mxPoint x="910" y="702.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tzt-e23" value="授权范围内的数据" edge="1" parent="1" source="tzt-read" target="tzt-result" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-label24" value="D1 与 D2 共用关系库事务。IoTDB 写入独立完成，跨库中断后的恢复仍需联调。" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;fontColor=#435C70;fontSize=17;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="55" y="840" width="1280" height="35" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
