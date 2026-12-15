@@ -14,12 +14,36 @@ erDiagram
 
 按课件第 6 章转换。任务与规则的一对一联系由规则侧非空唯一外键实现，允许任务暂时无规则。一对多联系将规则键放到事件侧，每条事件必须归属一条规则。确认和关闭各用一个可空用户外键，分别标识操作者。
 
-|关系|字段及含义|
-|---|---|
-|alarm_rules|rule_id 自增整数主键，task_id 整数候选键引用任务，upper_limit 双精度上限，enabled 整数 0/1|
-|alarm_events|event_id 自增整数主键，rule_id 整数外键，triggered_at 触发毫秒，规则与触发时间组成备用键（rule_id, triggered_at）|
-|触发快照|measured_value 与 threshold_at_event 均为双精度，前者必须大于后者。后续调限不能改写历史|
-|处置|recovered_at、confirmed_at、closed_at 为可空 BIGINT 毫秒，triggered_at 同类型非空。confirmed_by、closed_by 为可空整数，分别与对应时间成对出现。handling_note 为非空 VARCHAR(500)，默认空串|
+## 数据字典
+
+时间字段均为 Unix 毫秒，页面以北京时间显示。
+
+### alarm_rules
+
+|字段|定义|允许空值|含义|
+|---|---|---|---|
+|rule_id|INTEGER PRIMARY KEY AUTO_INCREMENT|否|规则编号|
+|task_id|INTEGER NOT NULL UNIQUE|否|监测任务|
+|upper_limit|DOUBLE NOT NULL|否|当前上限|
+|enabled|INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0,1))|否|启用标志|
+
+### alarm_events
+
+|字段|定义|允许空值|含义|
+|---|---|---|---|
+|event_id|INTEGER PRIMARY KEY AUTO_INCREMENT|否|事件编号|
+|rule_id|INTEGER NOT NULL|否|所属规则|
+|triggered_at|BIGINT NOT NULL|否|首次超限时刻|
+|measured_value|DOUBLE NOT NULL|否|首次触发读数|
+|threshold_at_event|DOUBLE NOT NULL|否|触发时上限|
+|recovered_at|BIGINT|是|首次恢复时刻|
+|confirmed_by|INTEGER|是|确认用户|
+|confirmed_at|BIGINT|是|确认时刻|
+|closed_by|INTEGER|是|关闭用户|
+|closed_at|BIGINT|是|关闭时刻|
+|handling_note|VARCHAR(500) NOT NULL DEFAULT ''|否|处置备注|
+
+规则的 task_id 引用 monitoring_tasks.task_id，事件的 rule_id 引用 alarm_rules.rule_id。事件的 (rule_id, triggered_at) 唯一。首次超限读数必须严格高于触发时上限，调限不能覆盖历史快照。
 
 ## 规范化分析
 
@@ -31,20 +55,9 @@ erDiagram
 
 ## 查询与物理设计
 
-按课件第 3 章连接和聚合、第 4 章查询优化、第 6 章物理设计。以下为授权单实验室统计草案，参数依次为起止毫秒和实验室整数主键。时间过滤放在外连接条件中以保留零报警设备。
-
-```sql
-SELECT d.device_id, COUNT(e.event_id) AS new_events
-FROM devices d
-LEFT JOIN monitoring_tasks t ON t.device_id=d.device_id
-LEFT JOIN alarm_rules r ON r.task_id=t.task_id
-LEFT JOIN alarm_events e ON e.rule_id=r.rule_id
- AND e.triggered_at >= ? AND e.triggered_at < ?
-WHERE d.lab_id=?
-GROUP BY d.device_id;
-```
+按课件第 3 章连接和聚合、第 4 章查询优化、第 6 章物理设计。[按设备统计新发事件](event_counts.sql) 先连接 user_labs 限定授权范围，再把时间条件放在外连接中保留零报警设备。详见 [查询实测](06_alarm_validation.md)。
 
 另两项查询为跨窗口待办明细和按规则回查触发与恢复历史。待办按 closed_at IS NULL，待确认和未恢复分别判断 confirmed_at、recovered_at 为空，三项可重叠。历史查询先用已有唯一索引 (rule_id, triggered_at)。在隔离 MySQL 测试库对按规则筛未关闭并按触发时间排序的查询，比较添加 (rule_id, closed_at, triggered_at) 前后 EXPLAIN 的 key、rows、Extra 及实际耗时，记录数据量和未关闭比例，再决定是否保留。
 
 
-补充约束说明：两表自增键及其他未标可空的字段均非空，规则启用默认值为 1。恢复和确认时间不能早于触发。确认人和关闭人均引用 users.user_id。每个任务最多一条规则，每条规则可无事件。上述约束不保证同一规则同时最多存在一条未恢复事件，需由写入事务保证。
+恢复和确认时间不能早于触发。确认人和关闭人均引用 users.user_id。每个任务最多一条规则，每条规则可无事件。上述约束不保证同一规则同时最多存在一条未恢复事件，需由写入事务保证。
