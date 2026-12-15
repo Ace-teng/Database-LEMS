@@ -1,0 +1,18 @@
+test_account_change_and_disable (test_accounts_tzt.AccountTests.test_account_change_and_disable) ... ok
+test_cross_room_write_denied (test_accounts_tzt.AccountTests.test_cross_room_write_denied) ... ok
+test_grant_revoke_and_room_crud (test_accounts_tzt.AccountTests.test_grant_revoke_and_room_crud) ... ok
+test_login_expiry_and_logout (test_accounts_tzt.AccountTests.test_login_expiry_and_logout) ... ok
+test_password_rotation_and_validation (test_accounts_tzt.AccountTests.test_password_rotation_and_validation) ... ok
+test_two_operators_one_confirmation (test_accounts_tzt.AccountTests.test_two_operators_one_confirmation) ... ok
+test_alarm_window (test_api.ApiTests.test_alarm_window) ... ok
+test_confirm_once_and_close (test_api.ApiTests.test_confirm_once_and_close) ... ok
+test_devices_and_snapshot (test_api.ApiTests.test_devices_and_snapshot) ... ok
+test_history_and_device_scope (test_api.ApiTests.test_history_and_device_scope) ... ok
+test_incomplete_metrics_roll_back (test_api.ApiTests.test_incomplete_metrics_roll_back) ... ok
+test_scope (test_api.ApiTests.test_scope) ... ok
+test_seven_samples (test_api.ApiTests.test_seven_samples) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.399s
+
+OK

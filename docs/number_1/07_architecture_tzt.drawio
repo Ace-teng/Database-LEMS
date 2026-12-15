@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="总体架构与运行方式" id="tzt-07">
+    <mxGraphModel pageWidth="1400" pageHeight="900" grid="1" gridSize="10" page="1" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tzt-label2" value="LEMS     /     校园实验室环境监测系统                                     07     ·     1 号   tzt" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;fontColor=#146F68;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="56" y="25" width="1270" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-label3" value="总体架构与运行方式" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;fontColor=#17334C;fontSize=35;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="70" width="1290" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-label4" value="01   使用入口" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;fontColor=#183C58;fontSize=21;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="145" width="360" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-label5" value="02   FastAPI 服务" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;fontColor=#183C58;fontSize=21;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="525" y="145" width="360" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-label6" value="03   数据存储" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;fontColor=#183C58;fontSize=21;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="995" y="145" width="360" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-web" value="&lt;b style=&quot;font-size:22px;color:#183C58&quot;&gt;监测网页&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;GitHub Pages 或本机运行&lt;br&gt;教师查看 · 管理员处置&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F5F8FC;strokeColor=#9BB3C9;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="55" y="206" width="350" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-api" value="&lt;b style=&quot;font-size:22px;color:#12685D&quot;&gt;身份与房间授权&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;登录、会话、目录维护&lt;br&gt;查询和写入均核对房间范围&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E9F7F3;strokeColor=#55A596;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="525" y="206" width="350" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-db" value="&lt;b style=&quot;font-size:22px;color:#183C58&quot;&gt;MySQL 8.4&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;八张业务表 + 两张认证辅助表&lt;br&gt;本地也可使用 SQLite&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#F5F8FC;strokeColor=#9BB3C9;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="995" y="206" width="350" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-sim" value="&lt;b style=&quot;font-size:22px;color:#89560D&quot;&gt;网页采样 / 模拟器&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;一次提交时间、设备、温湿度&lt;br&gt;独立模拟器待接入&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFF8EC;strokeColor=#D6A75E;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="55" y="464" width="350" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-logic" value="&lt;b style=&quot;font-size:22px;color:#12685D&quot;&gt;监测与报警&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;温湿度分别关联任务&lt;br&gt;按温度上限触发、恢复事件&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#E9F7F3;strokeColor=#55A596;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="525" y="464" width="350" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-iot" value="&lt;b style=&quot;font-size:22px;color:#89560D&quot;&gt;IoTDB · 待双库联调&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;按设备保存温度与湿度序列&lt;br&gt;单库验证时使用 samples 表&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFF8EC;strokeColor=#D6A75E;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="995" y="464" width="350" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-e13" value="Bearer" edge="1" parent="1" source="tzt-web" target="tzt-api" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-e14" value="账号与授权" edge="1" parent="1" source="tzt-api" target="tzt-db" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-e15" value="采样接口" edge="1" parent="1" source="tzt-sim" target="tzt-logic" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-e16" value="鉴权后读写" edge="1" parent="1" source="tzt-api" target="tzt-logic" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-e17" value="时序读写" edge="1" parent="1" source="tzt-logic" target="tzt-iot" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-e18" value="设备、规则与事件" edge="1" parent="1" source="tzt-logic" target="tzt-db" style="html=1;edgeStyle=none;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#52738A;exitX=0.85;exitY=0;entryX=0.18;entryY=1;fontColor=#2F536B;fontSize=16;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="822.5" y="410" />
+              <mxPoint x="1058" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tzt-local" value="&lt;b style=&quot;font-size:22px;color:#183C58&quot;&gt;浏览器独立演示&lt;/b&gt;&lt;div style=&quot;line-height:1.6;margin-top:10px&quot;&gt;网页也可在浏览器内加载样例和 SQLite 文件。此模式不访问上述服务，页面角色切换仅用于演示。&lt;/div&gt;" style="shape=rectangle;html=1;fontFamily=Helvetica;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#ffffff;strokeColor=#93A9BD;fontColor=#304E62;fontSize=17;rounded=1;arcSize=10;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="55" y="697" width="1290" height="125" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
