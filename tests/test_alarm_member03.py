@@ -66,12 +66,12 @@ class AlarmTests(unittest.TestCase):
 
         with sqlite3.connect(storage.SQLITE) as db:
             self.addCleanup(db.close)
-            self.assertEqual(query("event_counts", 2, 1797213660000, 1797213780000),
+            self.assertEqual(query("07_分设备报警统计_zsy", 2, 1797213660000, 1797213780000),
                              [("D001", 1), ("D002", 0), ("D003", 0)])
-            self.assertEqual([row[0] for row in query("open_events", 2)], [2])
-            rows = query("event_history", 2, "D001")
+            self.assertEqual([row[0] for row in query("08_未关闭报警查询_zsy", 2)], [2])
+            rows = query("09_报警处置历史_zsy", 2, "D001")
             self.assertEqual([row[4:6] for row in rows], [("管理员", "管理员"), (None, None)])
             db.execute("DELETE FROM user_labs WHERE user_id=2")
-            self.assertEqual(query("event_history", 2, "D001"), [])
-            self.assertEqual(query("open_events", 2), [])
-            self.assertEqual(query("event_counts", 2, 0, 1797214000000), [])
+            self.assertEqual(query("09_报警处置历史_zsy", 2, "D001"), [])
+            self.assertEqual(query("08_未关闭报警查询_zsy", 2), [])
+            self.assertEqual(query("07_分设备报警统计_zsy", 2, 0, 1797214000000), [])
