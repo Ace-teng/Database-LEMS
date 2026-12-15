@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="tzt-02" name="用户与实验室">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tzt-title" value="用户与实验室授权" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=32;fontColor=#17334D;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="42" y="24" width="760" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-author" value="LEMS　 /　 1 号模块　 /　 tzt　 ·　 2026-12-15" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=16;fontColor=#506981;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="722" y="27" width="636" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-divider-a" value="" style="fillColor=#D4E0EA;strokeColor=none;fontFamily=Helvetica;fontSize=18;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="42" y="88" width="1316" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-h1" value="01　局部 E-R 图" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=21;fontColor=#2255A6;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="42" y="106" width="400" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-legend" value="下划线表示选定的标识　 ·　 UK 表示其他候选键　 ·　 (0, N) 表示每个实体可参与零到多次" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=16;fontColor=#506981;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="425" y="107" width="930" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-users" value="用户&lt;br&gt;&lt;span style=&quot;font-size:16px&quot;&gt;users&lt;/span&gt;" style="shape=rectangle;rounded=0;fillColor=#EAF1FF;strokeWidth=2;strokeColor=#2255A6;fontFamily=Helvetica;fontSize=23;fontColor=#2255A6;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="216" y="320" width="216" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-labs" value="实验室&lt;br&gt;&lt;span style=&quot;font-size:16px&quot;&gt;labs&lt;/span&gt;" style="shape=rectangle;rounded=0;fillColor=#E1F5F0;strokeWidth=2;strokeColor=#136C62;fontFamily=Helvetica;fontSize=23;fontColor=#136C62;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="932" y="320" width="216" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-user-id" value="&lt;u&gt;用户编号&lt;/u&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#506981&quot;&gt;user_id&lt;/span&gt;" style="shape=ellipse;perimeter=ellipsePerimeter;fillColor=#FFFFFF;strokeWidth=1.5;strokeColor=#2255A6;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="43" y="170" width="160" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-edge-user-id" source="tzt-user-id" target="tzt-users" edge="1" parent="1" style="endArrow=none;startArrow=none;strokeWidth=1.6;strokeColor=#637C95;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.1;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-username" value="用户名 · UK&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#506981&quot;&gt;username&lt;/span&gt;" style="shape=ellipse;perimeter=ellipsePerimeter;fillColor=#FFFFFF;strokeWidth=1.5;strokeColor=#2255A6;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="244" y="170" width="160" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-edge-username" source="tzt-username" target="tzt-users" edge="1" parent="1" style="endArrow=none;startArrow=none;strokeWidth=1.6;strokeColor=#637C95;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-role" value="全局角色&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#506981&quot;&gt;user_role&lt;/span&gt;" style="shape=ellipse;perimeter=ellipsePerimeter;fillColor=#FFFFFF;strokeWidth=1.5;strokeColor=#2255A6;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="445" y="170" width="160" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-edge-role" source="tzt-role" target="tzt-users" edge="1" parent="1" style="endArrow=none;startArrow=none;strokeWidth=1.6;strokeColor=#637C95;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.9;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lab-id" value="&lt;u&gt;实验室编号&lt;/u&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#506981&quot;&gt;lab_id&lt;/span&gt;" style="shape=ellipse;perimeter=ellipsePerimeter;fillColor=#FFFFFF;strokeWidth=1.5;strokeColor=#136C62;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="652" y="170" width="160" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-edge-lab-id" source="tzt-lab-id" target="tzt-labs" edge="1" parent="1" style="endArrow=none;startArrow=none;strokeWidth=1.6;strokeColor=#637C95;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.09;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-code" value="实验室编码 · UK&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#506981&quot;&gt;lab_code&lt;/span&gt;" style="shape=ellipse;perimeter=ellipsePerimeter;fillColor=#FFFFFF;strokeWidth=1.5;strokeColor=#136C62;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="836" y="170" width="160" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-edge-code" source="tzt-code" target="tzt-labs" edge="1" parent="1" style="endArrow=none;startArrow=none;strokeWidth=1.6;strokeColor=#637C95;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.36;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-name" value="实验室名称&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#506981&quot;&gt;lab_name&lt;/span&gt;" style="shape=ellipse;perimeter=ellipsePerimeter;fillColor=#FFFFFF;strokeWidth=1.5;strokeColor=#136C62;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="170" width="160" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-edge-name" source="tzt-name" target="tzt-labs" edge="1" parent="1" style="endArrow=none;startArrow=none;strokeWidth=1.6;strokeColor=#637C95;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.64;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-building" value="位置说明&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#506981&quot;&gt;building&lt;/span&gt;" style="shape=ellipse;perimeter=ellipsePerimeter;fillColor=#FFFFFF;strokeWidth=1.5;strokeColor=#136C62;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="170" width="160" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-edge-building" source="tzt-building" target="tzt-labs" edge="1" parent="1" style="endArrow=none;startArrow=none;strokeWidth=1.6;strokeColor=#637C95;rounded=0;html=1;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.91;entryY=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-grant" value="获得访问授权" style="shape=rhombus;perimeter=rhombusPerimeter;fillColor=#FFF6E5;strokeColor=#BF8527;strokeWidth=2;fontFamily=Helvetica;fontSize=19;fontColor=#885513;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="567" y="298" width="230" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-user-access" source="tzt-users" target="tzt-grant" edge="1" parent="1" style="endArrow=none;startArrow=none;strokeWidth=1.6;strokeColor=#637C95;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lab-access" source="tzt-grant" target="tzt-labs" edge="1" parent="1" style="endArrow=none;startArrow=none;strokeWidth=1.6;strokeColor=#637C95;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-ucard" value="(0, N)" style="text;strokeColor=none;fillColor=none;spacing=0;align=center;fontFamily=Helvetica;fontSize=18;fontColor=#2255A6;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="437" y="321" width="119" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lcard" value="(0, N)" style="text;strokeColor=none;fillColor=none;spacing=0;align=center;fontFamily=Helvetica;fontSize=18;fontColor=#136C62;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="805" y="321" width="119" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-explain" value="一名用户可访问多间实验室，一间实验室也可授权给多人。新用户和新实验室均可暂未分配。" style="text;strokeColor=none;fillColor=none;spacing=0;align=center;fontFamily=Helvetica;fontSize=18;fontColor=#506981;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="440" width="1310" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-divider-b" value="" style="fillColor=#D4E0EA;strokeColor=none;fontFamily=Helvetica;fontSize=18;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="42" y="496" width="1316" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-h2" value="02　转换为三张关系表" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=21;fontColor=#2255A6;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="42" y="516" width="500" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-map" value="多对多联系单独建表。每条授权只对应一位用户和一间实验室。" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=16;fontColor=#506981;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="555" y="516" width="800" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-ut" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#C5D5E5;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="578" width="330" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-ut-head" value="users　用户" style="shape=rectangle;fillColor=#EAF1FF;strokeColor=#C5D5E5;align=left;spacingLeft=17;fontFamily=Helvetica;fontSize=18;fontColor=#2255A6;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="578" width="330" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-ut-field-0" value="user_id" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="66" y="630" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-ut-constraint-0" value="PK" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=15;fontColor=#2255A6;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="259" y="630" width="96" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-ut-field-1" value="username" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="66" y="666" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-ut-constraint-1" value="UK" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=15;fontColor=#2255A6;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="259" y="666" width="96" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-ut-field-2" value="user_role" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="66" y="702" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-ut-constraint-2" value="" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=15;fontColor=#2255A6;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="259" y="702" width="96" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-jt" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#C5D5E5;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="578" width="360" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-jt-head" value="user_labs　授权" style="shape=rectangle;fillColor=#FFF6E5;strokeColor=#C5D5E5;align=left;spacingLeft=17;fontFamily=Helvetica;fontSize=18;fontColor=#885513;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="578" width="360" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-jt-field-0" value="user_id" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="541" y="630" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-jt-constraint-0" value="PK · FK" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=15;fontColor=#885513;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="764" y="630" width="96" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-jt-field-1" value="lab_id" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="541" y="666" width="250" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-jt-constraint-1" value="PK · FK" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=15;fontColor=#885513;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="764" y="666" width="96" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lt" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#C5D5E5;strokeWidth=1.5;fontFamily=Helvetica;fontSize=18;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="578" width="330" height="204" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lt-head" value="labs　实验室" style="shape=rectangle;fillColor=#E1F5F0;strokeColor=#C5D5E5;align=left;spacingLeft=17;fontFamily=Helvetica;fontSize=18;fontColor=#136C62;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="578" width="330" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lt-field-0" value="lab_id" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1046" y="630" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lt-constraint-0" value="PK" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=15;fontColor=#136C62;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1239" y="630" width="96" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lt-field-1" value="lab_code" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1046" y="666" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lt-constraint-1" value="UK" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=15;fontColor=#136C62;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1239" y="666" width="96" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lt-field-2" value="lab_name" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1046" y="702" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lt-constraint-2" value="" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=15;fontColor=#136C62;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1239" y="702" width="96" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lt-field-3" value="building" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1046" y="738" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-lt-constraint-3" value="" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=15;fontColor=#136C62;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1239" y="738" width="96" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-joint" value="两列共同组成主键" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=16;fontColor=#506981;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="541" y="722" width="325" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-rel-left" source="tzt-ut" target="tzt-jt" edge="1" parent="1" style="endArrow=none;startArrow=none;strokeWidth=1.6;strokeColor=#637C95;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-r-left" value="1    ∶    0..N" style="text;strokeColor=none;fillColor=none;spacing=0;align=center;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="377" y="638" width="141" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-rel-right" source="tzt-jt" target="tzt-lt" edge="1" parent="1" style="endArrow=none;startArrow=none;strokeWidth=1.6;strokeColor=#637C95;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-r-right" value="0..N    ∶    1" style="text;strokeColor=none;fillColor=none;spacing=0;align=center;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="882" y="638" width="141" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-divider-c" value="" style="fillColor=#D4E0EA;strokeColor=none;fontFamily=Helvetica;fontSize=18;fontColor=#17334D;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="42" y="812" width="1316" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-handoff" value="合图接口" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=17;fontColor=#17334D;fontStyle=1;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="830" width="122" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-devices" value="2 号　devices.lab_id → labs.lab_id" style="text;strokeColor=none;fillColor=none;spacing=0;align=left;fontFamily=Helvetica;fontSize=17;fontColor=#136C62;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="180" y="830" width="434" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="tzt-events" value="3 号　alarm_events 的 confirmed_by、closed_by 分别引用 users.user_id" style="text;strokeColor=none;fillColor=none;spacing=0;align=right;fontFamily=Helvetica;fontSize=17;fontColor=#2255A6;fontStyle=0;html=1;whiteSpace=wrap;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="620" y="830" width="732" height="37" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
