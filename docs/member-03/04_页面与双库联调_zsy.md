@@ -2,6 +2,8 @@
 
 2026-12-16 · Windows · MySQL 8.0.43 · IoTDB 1.3.7 单机树模型（SimpleConsensus，REST V2）· Java 17 · FastAPI · Chrome
 
+本次核对 [报警用例](01_需求分析_zsy.md) 的两条路径。D001 验证从上报到网页处置的完整过程，D002 验证重启补发和跨事件待办。个人账号权限另用临时 SQLite 服务复核。
+
 ## 1　从空库运行
 
 在同一个全新实验库按下列顺序执行。2 号脚本和模拟器取自 446e7ef，合并前可从下列固定链接获取。保留模拟器相对于 database/sample.json 的目录结构。
@@ -21,7 +23,9 @@
 
 参照 [2 号启动说明](https://github.com/Ace-teng/Database-LEMS/blob/446e7ef7c1d5662e8efab3804ab2c76e6238cf5c/docs/member-02/06_双库联调_wjy.md) 配置数据库连接。此次直接使用已建立规则的 D001，不再调用新增设备。后端端口 8011，前端 5173。空认证表下模拟器和页面使用同一临时管理员令牌。已启用账号时，用登录会话令牌替代演示令牌。令牌不写入项目文件。每轮使用独立工作目录保存发送进度。
 
-在仓库根目录安装后端依赖，运行以下命令。另开终端进入 src/frontend，依次执行 npm ci 和 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort。打开 http://127.0.0.1:5173，点“演示模式”，连接 http://127.0.0.1:8011 。在仓库根目录另开终端运行 [模拟器](https://github.com/Ace-teng/Database-LEMS/blob/446e7ef7c1d5662e8efab3804ab2c76e6238cf5c/database/iotdb/sensor_simulator_wjy.py)。
+1. **后端**　在仓库根目录运行 `python -m pip install -r src/backend/requirements.txt`。设置 LEMS_DB=mysql、LEMS_SEED=0，核对 MYSQL_DATABASE 指向生成轮专用库，IOTDB_URL 指向启用 REST V2 的实例。按下方第一段命令启动服务。
+2. **网页**　另开终端进入 src/frontend，执行 `npm ci` 和 `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`。打开 http://127.0.0.1:5173 ，点“演示模式”，填写 http://127.0.0.1:8011 并选择对应登录方式。
+3. **采样**　在仓库根目录另开终端，设置 LEMS_ADMIN_TOKEN，按下方第二段命令分步运行 [模拟器](https://github.com/Ace-teng/Database-LEMS/blob/446e7ef7c1d5662e8efab3804ab2c76e6238cf5c/database/iotdb/sensor_simulator_wjy.py)。`--until 3` 表示累计发送到第 3 点，前两点已发送时只补第 3 点。
 
 ```powershell
 python -X utf8 -m uvicorn src.backend.main:app --host 127.0.0.1 --port 8011
@@ -38,6 +42,15 @@ python -X utf8 $sim --port 8011 --device D001 --send
 
 北京时间 12 月 14 日 [10:00,10:07)，IoTDB 的 7 组温湿度与历史接口、样例逐点一致。MySQL 两条任务进度都是 1797213960000。A 在 31.2 ℃ 触发，30.0 ℃ 恢复。B 在 31.4 ℃ 触发，32.1 ℃ 持续，29.5 ℃ 恢复。两条快照均为 30 ℃。网页排行显示 D001 两次，其他设备零次。在网页确认并关闭 B，MySQL 查回备注“已核对七点温度记录”，未关闭数归零。
 
+### 如何判定重放成功
+
+|检查点|观测内容|预期结果|
+|---|---|---|
+|发送至第 2 点|A02、A04，管理员接手 A|首值 31.2 ℃，可确认，尚不能关闭|
+|发送至第 3 点|A03、A05，管理员填写备注关闭 A|30.0 ℃ 记为恢复，A 从待办移除|
+|发送至第 7 点|A06、A07，复核曲线、排行和明细|D001 新发 2 次，B 已恢复但未确认，当前待办 1 条|
+|页面关闭 B 后|A04、A05，复查 MySQL|两条事件均有操作人、时间和备注，当前待办 0 条|
+
 ## 3　页面核对
 
 |页面|接口|核对内容|
@@ -45,7 +58,7 @@ python -X utf8 $sim --port 8011 --device D001 --send
 |总览、设备|GET /api/state|只列授权房间，事件 value 和 limit 对应首次读数与阈值快照|
 |报警事件|GET /api/statistics/alarms|排行覆盖全部授权房间，明细按当前房间筛选|
 |采样记录|GET /api/monitoring/history|曲线与表格共用测点和区间，CSV 导出表格筛选结果。曲线参考线使用当前上限，事件详情使用触发时快照|
-|事件详情|POST /api/events/{eid}/confirm 和 /close|管理员确认后填写备注关闭，教师可查看结果|
+|事件详情|POST /api/events/{eid}/confirm、POST /api/events/{eid}/close|管理员确认后填写备注关闭，教师可查看结果|
 
 ![关闭 B 前的授权范围排行](evidence/08_双库报警排行_zsy.png)
 ![D001 七组温湿度](evidence/09_双库历史曲线_zsy.png)
