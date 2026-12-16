@@ -40,4 +40,4 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 
 对照 [全局图](../number_1/11_global_er_tzt.png) 与 [局部图](04_报警模块ER图_zsy.png)，每个任务可有零或一条规则，规则对应零至多个事件。confirmed_by、closed_by 分别指向 users.user_id，均允许为空，两个操作者可以不同。全局图合并绘制两条用户联系，建议在报警实体补列 measured_value 和 threshold_at_event，以体现首次触发值及历史上限。
 
-下一轮由 2 号提供干净测点与七点重放，1 号核对 MySQL 事务和接口，3 号对照页面。保留同一时段的两库原始输出与页面，另测时序库不可用、重试及恢复。
+双库生成轮另见 [页面验收](12_双库页面验收_zsy.md)。
