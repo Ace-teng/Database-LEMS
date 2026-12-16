@@ -92,9 +92,11 @@ const last = (d) => state.value.points.findLast((p) => p.device === d?.id)
 const online = (d) =>
   !!d?.enabled && !!last(d) && (server.value ? Date.now() : time.value) - last(d).t <= 120000
 const nOnline = computed(() => devices.value.filter(online).length)
+const historyRows = ref(null)
+watch(historyRows, () => (cursor.value = 0))
 const filtered = computed(() => {
   let list =
-    page.value === 1 ? devices.value : page.value === 2 ? events.value : points.value.slice().reverse()
+    page.value === 1 ? devices.value : page.value === 2 ? events.value : (historyRows.value ?? points.value).slice().reverse()
   return list.filter((i) => {
     const hay =
       page.value === 1 ? i.id + i.name : page.value === 2 ? eventNo(i) + i.device : fmt(i.t, true)
@@ -205,6 +207,10 @@ async function request(path, method = 'GET', body, url = server.value, key = sec
   return r
 }
 function load(data) {
+  if (server.value && Array.isArray(data.labs) && !data.labs.length) {
+    disconnect()
+    throw Error('已无实验室授权，已退出并返回演示模式')
+  }
   if (!data.labs?.length || !data.devices || !data.events || !data.points)
     throw Error('没有可访问的实验室或响应格式不匹配')
   state.value = data
@@ -238,7 +244,7 @@ function connect() {
       throw Error('请使用 HTTPS 地址或本机开发地址')
     const url = u.href.replace(/\/$/, '')
     const login = !useToken.value
-    let key = token.value
+    let key = login ? '' : token.value
     try {
       if (login) {
         const session = await request('/auth/login','POST',{username:username.value.trim(),password:password.value},url,'')
@@ -574,7 +580,7 @@ function spark(i) {
           </article>
         </section>
       </template>
-      <WindowQuery v-if="server && (page===2 || page===3)" :key="JSON.stringify([page,labId,state.devices.map(d=>d.id)])" :ranking="page===2" :devices="devices" :end="time" :request="request" />
+      <WindowQuery v-model:device="sensor" @history="historyRows = $event" v-if="server && (page===2 || page===3)" :key="JSON.stringify([page,labId,state.devices.map(d=>d.id)])" :ranking="page===2" :devices="devices" :end="time" :request="request" />
       <article class="panel tablepanel">
         <div class="bar tablebar" v-if="!page">
           <h2>最近报警</h2>
@@ -593,11 +599,12 @@ function spark(i) {
               </option></select
             ><ChevronDown
           /></label>
-          <label class="select" v-if="page === 3"
+          <label class="select" v-if="page === 3 && !server"
             ><select aria-label="历史测点" v-model="sensor">
               <option v-for="d in devices" :value="d.id">{{ d.id }} · {{ d.name }}</option></select
             ><ChevronDown
           /></label>
+          <span v-if="page === 3 && server">{{sensor}} · {{historyRows ? '区间结果' : '最近记录'}}</span>
           <button v-if="page === 3 && !server && canWrite" class="btn" @click="open('数据库文件')">
             <Database />数据库文件
           </button>

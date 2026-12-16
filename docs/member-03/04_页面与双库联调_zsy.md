@@ -44,7 +44,7 @@ python -X utf8 $sim --port 8011 --device D001 --send
 |---|---|---|
 |总览、设备|GET /api/state|只列授权房间，事件 value 和 limit 对应首次读数与阈值快照|
 |报警事件|GET /api/statistics/alarms|排行覆盖全部授权房间，明细按当前房间筛选|
-|采样记录|GET /api/monitoring/history|历史曲线显示当前上限，事件详情使用触发时快照|
+|采样记录|GET /api/monitoring/history|曲线与表格共用测点和区间，CSV 导出表格筛选结果。曲线参考线使用当前上限，事件详情使用触发时快照|
 |事件详情|POST /api/events/{eid}/confirm 和 /close|管理员确认后填写备注关闭，教师可查看结果|
 
 ![关闭 B 前的授权范围排行](evidence/08_双库报警排行_zsy.png)
@@ -61,3 +61,7 @@ python -X utf8 $sim --port 8011 --device D001 --send
 可单独运行 python -X utf8 -m src.backend.review_tzt 启动临时 SQLite 服务，与上述双库服务分开运行。用其临时账号登录，管理员处置后退出，教师重新登录，只能读到获授权房间的记录。以下为该轮截图。
 
 [报警排行](evidence/01_报警排行_zsy.png) · [历史曲线](evidence/02_历史曲线_zsy.png) · [管理员确认前](evidence/03_确认前_zsy.png) · [教师复核](evidence/04_教师复核_zsy.png)
+
+## 6　合并前复测
+
+以主线 138058f、2 号 446e7ef 和本模块组成临时测试版本。SQLite 与 MySQL 各运行 19 项测试，均通过。双库环境下，D001 七分钟区间导出 7 条记录，切换到尚未重放的 D002 后无数据。撤销当前账号的全部房间授权，刷新后退出连接，返回演示模式。正式合并后仍需用最终版本复测。

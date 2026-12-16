@@ -1,24 +1,36 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, onBeforeUnmount } from 'vue'
 import Plot from './Plot.vue'
 const props = defineProps(['request','devices','end','ranking'])
 const localMinute = ms => new Date(ms + 8*3600000).toISOString().slice(0,16)
 const endMs = Math.floor((props.end || Date.now()) / 60000)*60000+60000
 const start = ref(localMinute(endMs-420000)), end = ref(localMinute(endMs))
-const device = ref(props.devices[0]?.id || '')
+const device = defineModel('device')
+const emit = defineEmits(['history'])
+let sequence = 0
+function clearResult() {
+  sequence++
+  rows.value = null
+  if (!props.ranking) emit('history', null)
+}
+onBeforeUnmount(clearResult)
 const rows = ref(null), pending = ref(false), error = ref('')
-watch([start,end,device],()=>{ rows.value=null;error.value='' })
+watch([start,end,device],()=>{ clearResult();error.value='' })
 async function query(){
-  const a = Date.parse(start.value+':00+08:00'), b = Date.parse(end.value+':00+08:00')
-  rows.value=null
+  const a = Date.parse(start.value+'+08:00'), b = Date.parse(end.value+'+08:00')
+  clearResult()
+  const id = sequence
   error.value=''
   if (!(a<b)) { error.value='结束时间须晚于开始时间'; return }
   pending.value=true
   try {
     const params = new URLSearchParams({start_ms:a,end_ms:b})
     if (!props.ranking) params.set('device_id',device.value)
-    rows.value=await props.request((props.ranking?'/statistics/alarms?':'/monitoring/history?')+params)
-  } catch(e) {error.value=e.message}
+    const result=await props.request((props.ranking?'/statistics/alarms?':'/monitoring/history?')+params)
+    if (id !== sequence) return
+    rows.value = result
+    if (!props.ranking) emit('history', result)
+  } catch(e) {if (id === sequence) error.value=e.message}
   finally {pending.value=false}
 }
 </script>
@@ -26,7 +38,7 @@ async function query(){
   <article class="panel interval">
     <h2>{{ranking?'报警排行 · 全部授权实验室':'历史曲线 · 当前实验室'}}</h2>
     <form @submit.prevent="query">
-      <label v-if="!ranking">设备<select v-model="device" required :disabled="pending"><option v-for="d in devices" :key="d.id" :value="d.id">{{d.id}} · {{d.name}}</option></select></label>
+      <label v-if="!ranking">设备<select aria-label="历史测点" v-model="device" required :disabled="pending"><option v-for="d in devices" :key="d.id" :value="d.id">{{d.id}} · {{d.name}}</option></select></label>
       <label>开始（北京时间）<input type="datetime-local" required v-model="start" :disabled="pending"/></label>
       <label>结束（不含）<input type="datetime-local" required v-model="end" :disabled="pending"/></label>
       <button class="btn primary" :disabled="pending">{{pending?'查询中…':'查询区间'}}</button>
