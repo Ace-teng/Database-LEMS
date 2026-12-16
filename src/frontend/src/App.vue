@@ -29,6 +29,7 @@ import {
 import { readDemo, initial, saveDemo, demoChange, latest, fmt, status, eventNo } from './data'
 import FilePanel from './FilePanel.vue'
 import Plot from './Plot.vue'
+import WindowQuery from './WindowQuery.vue'
 import Room from './Room.vue'
 const pages = [
   ['监测总览', LayoutDashboard],
@@ -54,6 +55,7 @@ const temp = ref(true),
   cursor = ref(0),
   selected = ref(),
   note = ref('')
+const username = ref(''), password = ref(''), useToken = ref(false), personal = ref(false)
 const server = ref(''),
   secret = ref(''),
   role = ref('管理员'),
@@ -90,9 +92,11 @@ const last = (d) => state.value.points.findLast((p) => p.device === d?.id)
 const online = (d) =>
   !!d?.enabled && !!last(d) && (server.value ? Date.now() : time.value) - last(d).t <= 120000
 const nOnline = computed(() => devices.value.filter(online).length)
+const historyRows = ref(null)
+watch(historyRows, () => (cursor.value = 0))
 const filtered = computed(() => {
   let list =
-    page.value === 1 ? devices.value : page.value === 2 ? events.value : points.value.slice().reverse()
+    page.value === 1 ? devices.value : page.value === 2 ? events.value : (historyRows.value ?? points.value).slice().reverse()
   return list.filter((i) => {
     const hay =
       page.value === 1 ? i.id + i.name : page.value === 2 ? eventNo(i) + i.device : fmt(i.t, true)
@@ -144,12 +148,13 @@ function open(name, obj) {
     form.value = { device: id, temp: 26, hum: 65 }
   }
   if (name === '数据源设置') {
-    conn.value = server.value
-    token.value = secret.value
+    conn.value = server.value || import.meta.env.VITE_API_URL || 'http://127.0.0.1:8011'
+    token.value = password.value = ''
   }
 }
 function close() {
   if (!busy.value) {
+    password.value = token.value = ''
     modal.value = ''
     error.value = ''
   }
@@ -183,7 +188,7 @@ async function request(path, method = 'GET', body, url = server.value, key = sec
     res = await fetch(url + '/api' + path, {
       method,
       headers: {
-        Authorization: 'Bearer ' + key,
+        ...(key ? { Authorization: 'Bearer ' + key } : {}),
         ...(body ? { 'Content-Type': 'application/json' } : {}),
       },
       body: body ? JSON.stringify(body) : undefined,
@@ -193,11 +198,19 @@ async function request(path, method = 'GET', body, url = server.value, key = sec
   } catch {
     throw Error('无法连接后端，请检查服务地址、网络及跨域设置')
   }
+  if (res.status === 401 && server.value && key === secret.value && url === server.value && path !== '/auth/logout') {
+    disconnect(false)
+    throw Error('会话已失效，请重新登录')
+  }
   const r = await res.json()
   if (!res.ok) throw Error(typeof r.detail === 'string' ? r.detail : '请求失败，请检查输入或服务配置')
   return r
 }
 function load(data) {
+  if (server.value && Array.isArray(data.labs) && !data.labs.length) {
+    disconnect()
+    throw Error('已无实验室授权，已退出并返回演示模式')
+  }
   if (!data.labs?.length || !data.devices || !data.events || !data.points)
     throw Error('没有可访问的实验室或响应格式不匹配')
   state.value = data
@@ -230,11 +243,24 @@ function connect() {
     )
       throw Error('请使用 HTTPS 地址或本机开发地址')
     const url = u.href.replace(/\/$/, '')
-    const data = await request('/state', 'GET', undefined, url, token.value)
-    load(data)
+    const login = !useToken.value
+    let key = login ? '' : token.value
+    try {
+      if (login) {
+        const session = await request('/auth/login','POST',{username:username.value.trim(),password:password.value},url,'')
+        key = session.token
+      }
+      load(await request('/state','GET',undefined,url,key))
+    } catch (e) {
+      if (login && key) await request('/auth/logout','POST',undefined,url,key).catch(()=>{})
+      throw e
+    } finally {
+      password.value = token.value = ''
+    }
+    personal.value = login
     server.value = url
-    secret.value = token.value
-    role.value = data.role
+    secret.value = key
+    role.value = state.value.role
     modal.value = ''
     navigate(0)
     toast('已连接共享后端')
@@ -250,7 +276,11 @@ function switchRole() {
   chooseLab()
   navigate(0)
 }
-function disconnect() {
+function disconnect(revoke = true) {
+  if (revoke && personal.value) request('/auth/logout','POST').catch(()=>toast('本地已退出，服务端会话撤销未确认'))
+  personal.value = false
+  username.value = password.value = ''
+  menu.value = false
   server.value = ''
   secret.value = ''
   token.value = ''
@@ -264,6 +294,7 @@ function refresh(show = true) {
     const source=server.value
     const data=source?await request('/state'):readDemo()
     if(source!==server.value)return
+    if (source) role.value=data.role
     load(data)
     if (show) toast('数据已刷新')
   })
@@ -398,7 +429,7 @@ function spark(i) {
               <Settings2 />切换为{{ canWrite ? '只读教师' : '管理员' }}
             </button>
             <button v-if="!server" @click="open('重置演示')"><RotateCcw />重置演示</button>
-            <button v-else @click="disconnect"><FlaskConical />返回演示模式</button>
+            <button v-else @click="disconnect()" :disabled="busy"><FlaskConical />退出并返回演示模式</button>
           </div>
         </div>
       </div>
@@ -549,6 +580,7 @@ function spark(i) {
           </article>
         </section>
       </template>
+      <WindowQuery v-model:device="sensor" @history="historyRows = $event" v-if="server && (page===2 || page===3)" :key="JSON.stringify([page,labId,state.devices.map(d=>d.id)])" :ranking="page===2" :devices="devices" :end="time" :request="request" />
       <article class="panel tablepanel">
         <div class="bar tablebar" v-if="!page">
           <h2>最近报警</h2>
@@ -567,11 +599,12 @@ function spark(i) {
               </option></select
             ><ChevronDown
           /></label>
-          <label class="select" v-if="page === 3"
+          <label class="select" v-if="page === 3 && !server"
             ><select aria-label="历史测点" v-model="sensor">
               <option v-for="d in devices" :value="d.id">{{ d.id }} · {{ d.name }}</option></select
             ><ChevronDown
           /></label>
+          <span v-if="page === 3 && server">{{sensor}} · {{historyRows ? '区间结果' : '最近记录'}}</span>
           <button v-if="page === 3 && !server && canWrite" class="btn" @click="open('数据库文件')">
             <Database />数据库文件
           </button>
@@ -758,19 +791,27 @@ function spark(i) {
             {{
               server
                 ? '当前使用后端数据，连接信息仅保存在本页内存。'
-                : '当前使用本地示例。填写你信任的 FastAPI 服务地址和访问令牌即可切换，演示数据不会上传。'
+                : '当前使用本地示例。仅向可信的 FastAPI 服务登录，演示数据不会上传。'
             }}
           </p>
           <button v-if="!server && canWrite" type="button" class="link" @click="open('数据库文件')">
             <Database />导入或导出 SQLite 文件
           </button>
           <label
-            >服务地址<input v-model="conn" type="url" required placeholder="https://api.example.com"
+            v-if="!server">服务地址<input v-model="conn" type="url" required placeholder="https://api.example.com"
           /></label>
-          <label>访问令牌<input v-model="token" required type="password" autocomplete="off" /></label>
+          <template v-if="!server">
+            <label>登录方式<select v-model="useToken" :disabled="busy"><option :value="false">个人账号</option><option :value="true">访问令牌</option></select></label>
+            <label v-if="useToken">访问令牌<input v-model="token" required type="password" autocomplete="off" /></label>
+            <template v-else>
+              <label>用户名<input v-model="username" required autocomplete="username" /></label>
+              <label>密码<input v-model="password" required type="password" autocomplete="current-password" /></label>
+            </template>
+          </template>
+          <p v-else>{{username || '令牌连接'}} · {{role}}</p>
           <div class="actions">
-            <button v-if="server" type="button" class="btn" @click="disconnect">返回演示</button
-            ><button class="btn primary" :disabled="busy">连接服务</button>
+            <button v-if="server" type="button" class="btn" @click="disconnect()" :disabled="busy">返回演示</button
+            ><button v-else class="btn primary" :disabled="busy">{{useToken?'连接服务':'登录'}}</button>
           </div>
         </form>
         <template v-else-if="modal === '重置演示'"

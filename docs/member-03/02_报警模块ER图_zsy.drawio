@@ -1,0 +1,290 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="报警规则与事件" id="zsy-02">
+    <mxGraphModel pageWidth="1500" pageHeight="1000" page="1" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zsy-2" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#D4E1ED;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="45" y="90" as="sourcePoint" />
+            <mxPoint x="1455" y="90" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-3" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#D4E1ED;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="45" y="515" as="sourcePoint" />
+            <mxPoint x="1455" y="515" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-4" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#D4E1ED;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="45" y="914" as="sourcePoint" />
+            <mxPoint x="1455" y="914" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-5" parent="1" value="报警规则与事件" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=32;fontFamily=Microsoft YaHei;fontStyle=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="45" y="33" width="680" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-6" parent="1" value="LEMS　 /　 3 号模块　 /　 zsy　 ·　 2026-12-16" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#52708E;fontSize=17;fontFamily=Microsoft YaHei;fontStyle=0;align=right;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="760" y="33" width="695" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-7" parent="1" value="01　局部 E-R 图" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#1852C2;fontSize=23;fontFamily=Microsoft YaHei;fontStyle=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="45" y="108" width="360" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-8" parent="1" value="下划线表示主标识　 ·　 UK 表示其他候选键　 ·　 括号表示本端实体参与联系的次数" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#52708E;fontSize=17;fontFamily=Microsoft YaHei;fontStyle=0;align=right;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="480" y="108" width="975" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-9" parent="1" value="报警规则" vertex="1" style="rectangle;fillColor=#EAF1FF;strokeColor=#1852C2;strokeWidth=1.5;fontColor=#1852C2;fontSize=24;fontFamily=Microsoft YaHei;fontStyle=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="155" y="307" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-10" parent="1" value="报警事件" vertex="1" style="rectangle;fillColor=#E4F5F1;strokeColor=#00796B;strokeWidth=1.5;fontColor=#00796B;fontSize=24;fontFamily=Microsoft YaHei;fontStyle=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="955" y="307" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-11" parent="1" value="触发" vertex="1" style="rhombus;fillColor=#FFF6E5;strokeColor=#CD800E;strokeWidth=1.5;fontColor=#985300;fontSize=20;fontFamily=Microsoft YaHei;fontStyle=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="555" y="291" width="180" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-12" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;" source="zsy-9" target="zsy-11">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="375" y="347" as="sourcePoint" />
+            <mxPoint x="555" y="347" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-13" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;" source="zsy-11" target="zsy-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="735" y="347" as="sourcePoint" />
+            <mxPoint x="955" y="347" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-14" parent="1" value="(0, N)" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#1852C2;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="375" y="303" width="180" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-15" parent="1" value="(1, 1)" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#00796B;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="735" y="303" width="220" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-16" parent="1" value="规则编号" vertex="1" style="ellipse;fillColor=white;strokeColor=#1852C2;strokeWidth=1.5;fontColor=#17334D;fontSize=16;fontFamily=Microsoft YaHei;fontStyle=4;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="45" y="177" width="130" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-17" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.16666666666666666;entryY=0;" source="zsy-16" target="zsy-9">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110.0" y="239" as="sourcePoint" />
+            <mxPoint x="191.66666666666666" y="307" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-18" parent="1" value="温度上限" vertex="1" style="ellipse;fillColor=white;strokeColor=#1852C2;strokeWidth=1.5;fontColor=#17334D;fontSize=16;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="200" y="177" width="130" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-19" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" source="zsy-18" target="zsy-9">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="265.0" y="239" as="sourcePoint" />
+            <mxPoint x="265.0" y="307" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-20" parent="1" value="启用标志" vertex="1" style="ellipse;fillColor=white;strokeColor=#1852C2;strokeWidth=1.5;fontColor=#17334D;fontSize=16;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="355" y="177" width="130" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-21" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.8333333333333334;entryY=0;" source="zsy-20" target="zsy-9">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420.0" y="239" as="sourcePoint" />
+            <mxPoint x="338.33333333333337" y="307" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-22" parent="1" value="事件编号" vertex="1" style="ellipse;fillColor=white;strokeColor=#00796B;strokeWidth=1.5;fontColor=#17334D;fontSize=16;fontFamily=Microsoft YaHei;fontStyle=4;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="545" y="177" width="105" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-23" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.0625;entryY=0;" source="zsy-22" target="zsy-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="597.5" y="239" as="sourcePoint" />
+            <mxPoint x="970.625" y="307" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-24" parent="1" value="触发时间" vertex="1" style="ellipse;fillColor=white;strokeColor=#00796B;strokeWidth=1.5;fontColor=#17334D;fontSize=16;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="660" y="177" width="105" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-25" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.1875;entryY=0;" source="zsy-24" target="zsy-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="712.5" y="239" as="sourcePoint" />
+            <mxPoint x="1001.875" y="307" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-26" parent="1" value="触发值" vertex="1" style="ellipse;fillColor=white;strokeColor=#00796B;strokeWidth=1.5;fontColor=#17334D;fontSize=16;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="775" y="177" width="105" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-27" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.3125;entryY=0;" source="zsy-26" target="zsy-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="827.5" y="239" as="sourcePoint" />
+            <mxPoint x="1033.125" y="307" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-28" parent="1" value="阈值快照" vertex="1" style="ellipse;fillColor=white;strokeColor=#00796B;strokeWidth=1.5;fontColor=#17334D;fontSize=16;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="890" y="177" width="105" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-29" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.4375;entryY=0;" source="zsy-28" target="zsy-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="942.5" y="239" as="sourcePoint" />
+            <mxPoint x="1064.375" y="307" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-30" parent="1" value="恢复时间" vertex="1" style="ellipse;fillColor=white;strokeColor=#00796B;strokeWidth=1.5;fontColor=#17334D;fontSize=16;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="1005" y="177" width="105" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-31" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5625;entryY=0;" source="zsy-30" target="zsy-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1057.5" y="239" as="sourcePoint" />
+            <mxPoint x="1095.625" y="307" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-32" parent="1" value="确认时间" vertex="1" style="ellipse;fillColor=white;strokeColor=#00796B;strokeWidth=1.5;fontColor=#17334D;fontSize=16;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="1120" y="177" width="105" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-33" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.6875;entryY=0;" source="zsy-32" target="zsy-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1172.5" y="239" as="sourcePoint" />
+            <mxPoint x="1126.875" y="307" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-34" parent="1" value="关闭时间" vertex="1" style="ellipse;fillColor=white;strokeColor=#00796B;strokeWidth=1.5;fontColor=#17334D;fontSize=16;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="1235" y="177" width="105" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-35" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.8125;entryY=0;" source="zsy-34" target="zsy-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1287.5" y="239" as="sourcePoint" />
+            <mxPoint x="1158.125" y="307" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-36" parent="1" value="处置备注" vertex="1" style="ellipse;fillColor=white;strokeColor=#00796B;strokeWidth=1.5;fontColor=#17334D;fontSize=16;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="1350" y="177" width="105" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-37" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.9375;entryY=0;" source="zsy-36" target="zsy-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1402.5" y="239" as="sourcePoint" />
+            <mxPoint x="1189.375" y="307" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-38" parent="1" value="一条规则可以触发多次报警，每次报警只属于一条规则。连续超限只记录首次触发值。" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=21;fontFamily=Microsoft YaHei;fontStyle=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="45" y="425" width="1410" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-39" parent="1" value="首次回落至上限或以下时记录恢复时间。管理员确认且事件已恢复后，填写处置备注方可关闭。" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#52708E;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="45" y="466" width="1410" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-40" parent="1" value="02　转换为关系模式" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#1852C2;fontSize=23;fontFamily=Microsoft YaHei;fontStyle=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="45" y="536" width="480" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-41" parent="1" value="报警事件的两个候选键为 event_id 和 (rule_id, triggered_at)" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#52708E;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=right;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="550" y="536" width="905" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-42" parent="1" value="" vertex="1" style="rectangle;fillColor=white;strokeColor=#C1D3E7;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="45" y="601" width="408" height="277" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-43" parent="1" value="" vertex="1" style="rectangle;fillColor=#EAF1FF;strokeColor=#C1D3E7;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="45" y="601" width="408" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-44" parent="1" value="alarm_rules　报警规则" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#1852C2;fontSize=20;fontFamily=Microsoft YaHei;fontStyle=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="65" y="607" width="368" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-45" parent="1" value="" vertex="1" style="rectangle;fillColor=white;strokeColor=#C1D3E7;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="635" y="601" width="820" height="277" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-46" parent="1" value="" vertex="1" style="rectangle;fillColor=#E4F5F1;strokeColor=#C1D3E7;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="635" y="601" width="820" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-47" parent="1" value="alarm_events　报警事件" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#00796B;fontSize=20;fontFamily=Microsoft YaHei;fontStyle=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="655" y="607" width="780" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-48" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#849DB9;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="453" y="732" as="sourcePoint" />
+            <mxPoint x="635" y="732" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-49" parent="1" value="1 : 0..N" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="453" y="687" width="182" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-50" parent="1" edge="1" style="endArrow=none;startArrow=none;strokeColor=#C1D3E7;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1040" y="662" as="sourcePoint" />
+            <mxPoint x="1040" y="864" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zsy-51" parent="1" value="rule_id" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="65" y="656" width="368" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-52" parent="1" value="PK" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#1852C2;fontSize=17;fontFamily=Microsoft YaHei;fontStyle=1;align=right;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="65" y="656" width="368" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-53" parent="1" value="task_id" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="65" y="691" width="368" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-54" parent="1" value="FK · UK" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#1852C2;fontSize=17;fontFamily=Microsoft YaHei;fontStyle=1;align=right;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="65" y="691" width="368" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-55" parent="1" value="upper_limit" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="65" y="726" width="368" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-56" parent="1" value="enabled" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="65" y="761" width="368" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-57" parent="1" value="每个监测任务至多配置一条规则" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#52708E;fontSize=17;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="65" y="823" width="367" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-58" parent="1" value="event_id" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="655" y="656" width="364" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-59" parent="1" value="PK" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#00796B;fontSize=17;fontFamily=Microsoft YaHei;fontStyle=1;align=right;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="655" y="656" width="364" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-60" parent="1" value="rule_id" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="655" y="691" width="364" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-61" parent="1" value="FK · UK¹" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#00796B;fontSize=17;fontFamily=Microsoft YaHei;fontStyle=1;align=right;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="655" y="691" width="364" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-62" parent="1" value="triggered_at" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="655" y="726" width="364" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-63" parent="1" value="UK¹" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#00796B;fontSize=17;fontFamily=Microsoft YaHei;fontStyle=1;align=right;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="655" y="726" width="364" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-64" parent="1" value="measured_value" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="655" y="761" width="364" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-65" parent="1" value="threshold_at_event" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="655" y="796" width="364" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-66" parent="1" value="recovered_at" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="655" y="831" width="364" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-67" parent="1" value="confirmed_by" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="1060" y="656" width="373" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-68" parent="1" value="FK" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#00796B;fontSize=17;fontFamily=Microsoft YaHei;fontStyle=1;align=right;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="1060" y="656" width="373" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-69" parent="1" value="confirmed_at" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="1060" y="691" width="373" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-70" parent="1" value="closed_by" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="1060" y="726" width="373" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-71" parent="1" value="FK" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#00796B;fontSize=17;fontFamily=Microsoft YaHei;fontStyle=1;align=right;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="1060" y="726" width="373" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-72" parent="1" value="closed_at" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="1060" y="761" width="373" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-73" parent="1" value="handling_note" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#17334D;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="1060" y="796" width="373" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-74" parent="1" value="UK¹ 表示两列共同构成唯一键" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#52708E;fontSize=16;fontFamily=Microsoft YaHei;fontStyle=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="1060" y="831" width="373" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-75" parent="1" value="2 号　monitoring_tasks.task_id ← alarm_rules.task_id" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#1852C2;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="45" y="942" width="655" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="zsy-76" parent="1" value="1 号　users.user_id ← alarm_events.confirmed_by、closed_by" vertex="1" style="text;fillColor=none;strokeColor=none;strokeWidth=1.5;fontColor=#1852C2;fontSize=18;fontFamily=Microsoft YaHei;fontStyle=1;align=right;verticalAlign=middle;spacing=0;whiteSpace=wrap;">
+          <mxGeometry x="670" y="942" width="785" height="36" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

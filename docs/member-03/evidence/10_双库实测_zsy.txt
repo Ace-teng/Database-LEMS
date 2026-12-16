@@ -1,0 +1,38 @@
+displayz [6, 2, 12, 6, 0]
+-> Filter: (alarm_events.closed_at is null)  (cost=120 rows=474) (actual time=13.1..13.1 rows=1 loops=1)
+    -> Index lookup on alarm_events using rule_id (rule_id=(@rule))  (cost=120 rows=4740) (actual time=0.775..12.7 rows=10002 loops=1)
+
+-> Filter: (alarm_events.closed_at is null)  (cost=1.06 rows=1) (actual time=0.0294..0.032 rows=1 loops=1)
+    -> Covering index lookup on alarm_events using idx_rule_closed_time (rule_id=(@rule), closed_at=NULL)  (cost=1.06 rows=1) (actual time=0.0284..0.031 rows=1 loops=1)
+
+replayz [6, 2, 12, 6, 0]
+SQL OK
+IOT OK
+1 processed
+2 processed
+Checkpoint .lems-s01-8011-D001.json next_index 2
+3 processed
+Checkpoint .lems-s01-8011-D001.json next_index 3
+4 processed
+5 processed
+6 processed
+7 processed
+Checkpoint .lems-s01-8011-D001.json next_index 7
+[{'device': 'D001', 't': 1797213600000, 'temp': 25.1, 'hum': 65.2}, {'device': 'D001', 't': 1797213660000, 'temp': 31.2, 'hum': 65.0}, {'device': 'D001', 't': 1797213720000, 'temp': 30.0, 'hum': 65.1}, {'device': 'D001', 't': 1797213780000, 'temp': 31.4, 'hum': 64.8}, {'device': 'D001', 't': 1797213840000, 'temp': 32.1, 'hum': 64.2}, {'device': 'D001', 't': 1797213900000, 'temp': 29.5, 'hum': 64.7}, {'device': 'D001', 't': 1797213960000, 'temp': 26.0, 'hum': 65.1}]
+((1797213660000, 31.2, 30.0, 1797213720000, 0, 0), (1797213780000, 31.4, 30.0, 1797213900000, 1, 1))
+((41, 1797213960000), (42, 1797213960000))
+((1, 1, 1, '已核实恢复'), (2, 1, 1, '已核对七点温度记录'))
+IoTDB {'expressions': ['root.campus.D001.temperature', 'root.campus.D001.humidity'], 'column_names': None, 'data_types': ['DOUBLE', 'DOUBLE'], 'timestamps': [1797213600000, 1797213660000, 1797213720000, 1797213780000, 1797213840000, 1797213900000, 1797213960000], 'values': [[25.1, 31.2, 30.0, 31.4, 32.1, 29.5, 26.0], [65.2, 65.0, 65.1, 64.8, 64.2, 64.7, 65.1]]}
+1 processed
+Checkpoint .lems-s01-8011-D002.json next_index 1
+D002 before restart: IoTDB {'device': 'D002', 't': 1797213660000, 'temp': 31.2, 'hum': 65.0} MySQL last_ms 1797213600000
+2 processed
+Checkpoint .lems-s01-8011-D002.json next_index 2
+3 processed
+4 processed
+5 processed
+6 processed
+7 processed
+Checkpoint .lems-s01-8011-D002.json next_index 7
+D002 after restart and replay: open, pending, unclosed, active 2 1 2 0
+DONE
