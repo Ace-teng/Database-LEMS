@@ -25,7 +25,7 @@
 ## 3　从命令行分段复现
 
 1. IoTDB 开启 REST，创建 root.campus，毫秒精度，允许自动建序列。先用测试账号确认 REST v2 可以查询 SHOW DATABASES。若收到 401，核对该实例实际生效的账号和口令。仅在本机隔离环境运行。
-2. 设置 LEMS_DB=mysql、LEMS_SEED=0、LEMS_AUTO_INIT=1、上述 MYSQL_* 参数及 MYSQL_DATABASE、IOTDB_URL（含协议和端口，不加 /rest/v2）、IOTDB_USER、IOTDB_PASSWORD。后端和模拟器使用相同的随机 LEMS_ADMIN_TOKEN，不写入仓库。运行 `python -X utf8 -m uvicorn src.backend.main:app --host 127.0.0.1 --port 8000`。
+2. 设置 LEMS_DB=mysql、LEMS_SEED=0、LEMS_AUTO_INIT=1、上述 MYSQL_* 参数及 MYSQL_DATABASE、IOTDB_URL（含协议和端口，不加 /rest/v2）、IOTDB_USER、IOTDB_PASSWORD。本流程使用未初始化登录账号的空认证表。后端和模拟器使用相同的随机 LEMS_ADMIN_TOKEN，不写入仓库。已有登录账号时演示令牌失效，需将管理员登录返回的有效会话令牌提供给模拟器。运行 `python -X utf8 -m uvicorn src.backend.main:app --host 127.0.0.1 --port 8000`。
 3. 在另一 PowerShell 窗口设置同一管理令牌，进入仓库根目录。把 WTEST01 换成未用过的编号。每次只开一个发送进程。
 
 ```powershell
