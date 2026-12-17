@@ -604,7 +604,7 @@ function spark(i) {
               <option v-for="d in devices" :value="d.id">{{ d.id }} · {{ d.name }}</option></select
             ><ChevronDown
           /></label>
-          <span v-if="page === 3 && server">{{sensor}} · {{historyRows ? '区间结果' : '最近记录'}}</span>
+          <span v-if="page === 3 && server">{{sensor}} · {{historyRows === null ? '最近记录' : historyRows.length ? '区间结果' : '无可导出的区间记录'}}</span>
           <button v-if="page === 3 && !server && canWrite" class="btn" @click="open('数据库文件')">
             <Database />数据库文件
           </button>
