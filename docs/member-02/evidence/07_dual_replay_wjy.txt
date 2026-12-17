@@ -1,0 +1,34 @@
+loaded 01_schema.sql
+loaded number_1/01_init_data_tzt.sql
+loaded number_2/01_init_wjy.sql
+loaded number_3/01_报警初始化_zsy.sql
+loaded number_2/01_init_wjy.sql
+loaded number_3/01_报警初始化_zsy.sql
+fresh devices metrics tasks rules events [6, 2, 12, 6, 0]
+confignode ready
+datanode ready
+1 processed
+2 processed
+Checkpoint .lems-s01-8011-D001.json next_index 2
+3 processed
+Checkpoint .lems-s01-8011-D001.json next_index 3
+4 processed
+5 processed
+6 processed
+7 processed
+Checkpoint .lems-s01-8011-D001.json next_index 7
+D001 PASS: 7 exact readings, both progress [1797213960000, 1797213960000] and two alarms
+Browser PASS: history 7, CSV 7, ranking 2, B confirmed and closed
+
+1 processed
+Checkpoint .lems-s01-8011-D002.json next_index 1
+2 processed
+Checkpoint .lems-s01-8011-D002.json next_index 2
+3 processed
+4 processed
+5 processed
+6 processed
+7 processed
+Checkpoint .lems-s01-8011-D002.json next_index 7
+D002 PASS: app process restart, replay repairs missing event, duplicate ignored, open/pending/active = 2/1/0
+D003 humidity disabled: progress [1797213600000, 1797213600000] pair in IoTDB [{'device': 'D003', 't': 1797213600000, 'temp': 25.1, 'hum': 65.2}]
