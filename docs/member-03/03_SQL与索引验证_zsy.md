@@ -45,6 +45,6 @@
 
 [MySQL 测试及 SQL 输出](evidence/05_mysql实测_zsy.txt) · [SQLite 测试输出](evidence/06_sqlite实测_zsy.txt) · [报警自动化测试](../../tests/test_alarm_member03.py)
 
-原始记录中的 07、08、09 号查询依次对应现有 05、06、07 号脚本。12 月 15 日两种数据库各通过 17 项测试，其中 4 项由报警模块提供。加入 2 号测试后的结果见 [合并前复测](04_页面与双库联调_zsy.md)。
+原始记录中的 07、08、09 号查询依次对应现有 05、06、07 号脚本。12 月 15 日两种数据库各通过 17 项测试，其中 4 项由报警模块提供。12 月 17 日在合并后的代码上复跑，SQLite 和 MySQL 各通过 19 项。测试使用独立临时库，实际 IoTDB 读写另见[双库复测](04_页面与双库联调_zsy.md)。
 
 在仓库根目录的独立 Python 环境中安装后端依赖和 httpx 0.28.1，执行 `python -X utf8 -m unittest discover -s tests -v`。默认使用临时 SQLite 库。MySQL 模式需设置 LEMS_TEST_MYSQL=1，提供 MYSQL_HOST、MYSQL_PORT、MYSQL_USER 和 MYSQL_PASSWORD，使用能创建和删除临时测试库的独立账号。
