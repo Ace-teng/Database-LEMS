@@ -8,12 +8,13 @@ const start = ref(localMinute(endMs-420000)), end = ref(localMinute(endMs))
 const device = defineModel('device')
 const emit = defineEmits(['history'])
 let sequence = 0
-function clearResult() {
+function clearResult(unmount = false) {
   sequence++
   rows.value = null
-  if (!props.ranking) emit('history', null)
+  // null 表示默认的最近记录。区间变动或请求失败时，不能把最近记录当作查询结果导出。
+  if (!props.ranking) emit('history', unmount ? null : [])
 }
-onBeforeUnmount(clearResult)
+onBeforeUnmount(() => clearResult(true))
 const rows = ref(null), pending = ref(false), error = ref('')
 watch([start,end,device],()=>{ clearResult();error.value='' })
 async function query(){
