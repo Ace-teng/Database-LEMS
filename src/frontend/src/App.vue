@@ -148,7 +148,7 @@ function open(name, obj) {
     form.value = { device: id, temp: 26, hum: 65 }
   }
   if (name === '数据源设置') {
-    conn.value = server.value || import.meta.env.VITE_API_URL || 'http://127.0.0.1:8011'
+    conn.value = server.value || import.meta.env.VITE_API_URL || (location.port === '5174' ? 'http://127.0.0.1:8001' : 'http://127.0.0.1:8000')
     token.value = password.value = ''
   }
 }
@@ -263,7 +263,7 @@ function connect() {
     role.value = state.value.role
     modal.value = ''
     navigate(0)
-    toast('已连接共享后端')
+    toast('已连接 ' + (state.value.storageMode || '共享后端'))
   })
 }
 function showSensor(id) {
@@ -319,6 +319,35 @@ function update(path, method, body, message) {
       sensor.value = body.device || body.id
     modal.value = ''
     toast(message)
+  })
+}
+const progress = ref(''), stopSeries = ref(false)
+function startSeries() {
+  const d = devices.value.find(x => x.id === form.value.device && x.enabled)
+  if (!server.value || !d || !canWrite.value || busy.value) return
+  const values = [-4,-1,2,3,0,-3]
+  if (d.limit < -46 || d.limit > 117) {
+    error.value = '上限超出演练范围，请使用单次采样'
+    return
+  }
+  run(async () => {
+    stopSeries.value = false
+    try {
+      for (const [i,delta] of values.entries()) {
+        if (stopSeries.value) break
+        const temp = Number((d.limit+delta).toFixed(1))
+        progress.value = d.id+' · '+(i+1)+'/6 · '+temp+' °C'
+        await request('/samples','POST',{device:d.id,t:Date.now(),temp,hum:63+i})
+        if (i < values.length-1 && !stopSeries.value)
+          await new Promise(resolve=>setTimeout(resolve,4000))
+      }
+      load(await request('/state'))
+      sensor.value = d.id
+      modal.value = ''
+      toast(stopSeries.value?'已停止，已提交的读数保留':'演练完成，请查看报警事件')
+    } finally {
+      progress.value = ''
+    }
   })
 }
 function submit() {
@@ -411,7 +440,7 @@ function spark(i) {
         </nav>
         <div class="account">
           <button class="mode" @click="open('数据源设置')">
-            <i></i>{{ server ? '已连接' : '演示模式' }}
+            <i></i>{{ server ? (state.curveError ? '时序读取异常' : '已连接') : '演示模式' }}
           </button>
           <button class="user" @click.stop="menu = !menu">
             <span>{{ role[0] }}</span
@@ -440,7 +469,7 @@ function spark(i) {
         <div>
           <h1>{{ pages[page][0] }}</h1>
           <p>
-            校园实验室环境监测系统 <span>·</span> {{ server ? '最近采样' : '模拟时间' }} {{ nowLabel }}
+            校园实验室环境监测系统 <span>·</span> {{ server ? (state.storageMode || '服务端') + ' · 最近采样' : '模拟时间' }} {{ nowLabel }}
           </p>
         </div>
         <div class="actions">
@@ -718,7 +747,7 @@ function spark(i) {
         </div>
       </article>
       <footer>
-        {{ server ? '已连接服务端 · 每 30 秒刷新' : '演示数据仅保存在当前浏览器' }} · 北京时间 (UTC+8)
+        {{ server ? (state.storageMode || '已连接服务端') + ' · 每 30 秒刷新' : '演示数据仅保存在当前浏览器' }} · 北京时间 (UTC+8)
       </footer>
     </main>
 
@@ -827,7 +856,7 @@ function spark(i) {
               温度严格高于上限才会触发报警。
             </p>
             <label
-              >采样测点<select v-model="form.device" required>
+              >采样测点<select :disabled="busy" v-model="form.device" required>
                 <option v-for="d in devices.filter((x) => x.enabled)" :value="d.id">
                   {{ d.id }} · {{ d.name }}（上限 {{ d.limit }} °C）
                 </option>
@@ -880,8 +909,13 @@ function spark(i) {
               </select></label
             >
           </template>
+          <div v-if="server && modal==='模拟采样'" style="margin:12px 0;padding:12px;background:#f2f6fc;border-radius:10px">
+            <p>连续演练将忽略手填值，按当前上限模拟升温、连续超限和恢复。每约 4 秒写入一组，共 6 组，会产生真实记录。</p>
+            <button type="button" v-if="!progress" class="btn" :disabled="busy || !form.device" @click="startSeries">开始连续演练</button>
+            <button type="button" v-else class="btn" :disabled="stopSeries" @click="stopSeries=true">{{ progress }} · {{ stopSeries?'停止中':'停止' }}</button>
+          </div>
           <div class="actions">
-            <button type="button" class="btn" @click="close">取消</button
+            <button type="button" class="btn" :disabled="busy" @click="close">取消</button
             ><button class="btn primary" :disabled="busy">
               {{ modal === '模拟采样' ? '写入采样' : modal === '删除设备' ? '确认删除' : '保存设备' }}
             </button>

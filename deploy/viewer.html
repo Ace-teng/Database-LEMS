@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEMS · 双库查看器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;font:15px system-ui;color:#192b49}main{margin:auto;max-width:1380px;padding:3vw}header,section,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0 auto 0 0}b,small{color:#265be1}button,select{border:1px solid #dbe3ee;background:white;color:inherit;padding:9px 14px;font:inherit;border-radius:8px;cursor:pointer}button:hover,button.on{background:#265be1;color:white}nav{margin:24px 0 16px;gap:6px}nav button{padding:7px 10px;font-size:14px}article{background:white;border:1px solid #dde5f2;border-radius:14px;padding:20px;margin:14px 0}h2{font-size:17px;margin:0 auto 0 0}#status{color:#06795f;font-size:14px}#status.fail{color:#bd4217}small{display:block;font:13px monospace;margin-top:6px}p{color:#566982;line-height:1.6;margin:12px 0 0;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin-top:16px}.grid div{padding:14px;background:#f4f7fc;border-radius:9px}.grid strong{display:block;margin:10px 0 4px;font-size:17px}i{font:14px monospace;color:#8994ab}.scroll{overflow:auto;max-height:60vh}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;text-align:left;margin-top:14px}td,th{padding:12px 14px;border-bottom:1px solid #e6edf6;font-variant-numeric:tabular-nums}th{position:sticky;top:0;background:#f4f7fc;color:#435778;font:14px monospace}tr:hover{background:#eff5ff}summary{cursor:pointer;color:#265be1;font-size:14px}details{margin-top:14px}pre{white-space:pre-wrap;background:#152944;color:#e0f2ff;padding:14px;border-radius:8px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.grid strong{font-size:15px}td,th{padding:9px}article{padding:14px}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+input[type=datetime-local]{font:14px system-ui;color:#233959;border:1px solid #dbe3ee;border-radius:8px;padding:9px}
+.changed{animation:flash 5s} @keyframes flash{0%,60%{background:#fff1be;color:#824900}}
+td,th{padding:9px 12px}.scroll{max-height:310px}
+#out article{padding:15px}#out p{font-size:14px}.grid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1110px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+<main><header><h1><b>LEMS</b>　双库查看器</h1><span id="status">读取中…</span><label><input type="checkbox" id="auto" checked> 3 秒刷新</label><button id="refresh">刷新</button></header>
+<nav id="tabs"></nav><section><select id="sensor" aria-label="测点"></select><label><input type="checkbox" id="raw"> 显示毫秒时间戳</label></section>
+<section id="filters" style="margin-top:12px"><label>从 <input id="start" type="datetime-local"></label><label>至（不含） <input id="end" type="datetime-local"></label><button id="clear">全部时间</button></section>
+<div id="out"></div>
+<details><summary>业务 SQL 示例 · 参数化语句</summary><pre>-- 新增设备后，后端在同一事务内创建两项任务和温度规则
+INSERT INTO devices(device_id,lab_id,device_name,enabled) VALUES(?,?,?,?);
+UPDATE alarm_rules SET upper_limit=? WHERE rule_id=?;
+-- 仅在无历史数据且权限检查通过后执行
+DELETE FROM alarm_rules WHERE rule_id=?;
+DELETE FROM monitoring_tasks WHERE device_id=?;
+DELETE FROM devices WHERE device_id=?;
+-- 按授权实验室统计新发事件，保留零报警设备
+SELECT l.lab_code,d.device_id,COUNT(e.event_id) AS alarm_count
+FROM devices d JOIN labs l ON d.lab_id=l.lab_id
+JOIN user_labs ul ON l.lab_id=ul.lab_id
+LEFT JOIN monitoring_tasks t ON t.device_id=d.device_id
+LEFT JOIN alarm_rules r ON r.task_id=t.task_id
+LEFT JOIN alarm_events e ON e.rule_id=r.rule_id
+ AND e.triggered_at&gt;=? AND e.triggered_at&lt;?
+WHERE ul.user_id=? GROUP BY l.lab_code,d.device_id;</pre></details>
+<p>本机只读 · 北京时间 · 时间范围用于 IoTDB，按新到旧每页 10 组。MySQL 每表最多 100 行，事件卡显示所选设备最近一次报警，不受时间筛选影响。黄色表示相邻两次读取间新增或变化的内容。</p></main>
+<script>
+const labels={Time:'采样时间',Device:'序列路径',temperature:'温度 °C',humidity:'湿度 %',device_id:'设备',device_name:'名称',enabled:'启用',task_id:'任务',metric_id:'指标',last_ms:'采样进度',rule_id:'规则',upper_limit:'上限',interval_s:'周期（秒）',triggered_at:'触发',confirmed_at:'接手',closed_at:'关闭',recovered_at:'恢复',event_id:'事件',measured_value:'触发值',threshold_at_event:'当时上限',handling_note:'备注',lab_id:'实验室',user_id:'用户'}
+let page=0,previous,revision=0
+function reset(){page=0;revision++;prev='';previous=null;$('out').replaceChildren();load()}
+function key(k,r){return k==='iotdb'?r.Device+r.Time:k==='user_labs'?r.user_id+'-'+r.lab_id:r[data[k].fields[0]]}
+function changed(k,r,f){
+ if(!previous)return ''
+ const old=previous[k].rows.find(x=>key(k,x)===key(k,r))
+ return !old||old[f]!==r[f]?'changed':''
+}
+function pager(){
+ const v=data.aggregate?.values
+ const stats=v?.[0]?'温度 '+v[0]+' 组　最低 '+v[1]+' °C　最高 '+v[2]+' °C　均值 '+Number(v[3]).toFixed(2)+' °C':''
+ return '<section><b>'+stats+'</b><button onclick="turn(-1)" '+(!page?'disabled':'')+'>上一页</button>第 '+(page+1)+' 页<button onclick="turn(1)" '+(v?(page+1)*10>=Number(v[0])?'disabled':'':data.iotdb.rows.length<10?'disabled':'')+'>下一页</button></section>'
+}
+function turn(n){page+=n;revision++;prev='';previous=null;load()}
+
+const $=id=>document.getElementById(id)
+const names={pair:'双库对照',iotdb:'IoTDB 采样',alarm_events:'报警事件',monitoring_tasks:'监测任务',alarm_rules:'报警规则',devices:'设备',metrics:'指标',labs:'实验室',users:'用户',user_labs:'授权'}
+let data,tab='pair',busy=false,prev=''
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const time=v=>!$('raw').checked?new Date(v+28800000).toISOString().slice(0,-1).replace('T',' '):v
+const cell=(k,v)=>v==null?'<i>NULL</i>':/(_at|last_ms|Time)$/.test(k)?time(v):esc(v)
+for(const [k,n] of Object.entries(names)){
+ const button=document.createElement('button');button.textContent=n;button.dataset.key=k
+ button.onclick=()=>{tab=k;reset()};$('tabs').append(button)
+}
+function table(k,rows=data[k].rows){
+ const {fields,sql}=data[k]
+ return '<article><section><h2>'+(k==='iotdb'?'IoTDB · root.campus.*':'MySQL · '+k)+'　'+names[k]+'</h2>'+rows.length+' 行</section>'+(k==='iotdb'?pager():'')+'<div class="scroll"><table><thead><tr>'+fields.map(f=>'<th>'+(labels[f]||'')+'<small>'+esc(f)+'</small>'+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+fields.map(f=>'<td class="'+changed(k,r,f)+'">'+cell(f,r[f])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><details><summary>查看查询语句</summary><pre>'+esc(sql+(k==="iotdb"&&data.aggregate?"\n"+data.aggregate.sql:""))+'</pre></details></article>'
+}
+function render(){
+ if(!data)return
+ for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.key===tab)
+ $('sensor').hidden=tab!=='pair'
+ $('filters').hidden=!['pair','iotdb'].includes(tab)
+ if(tab!=='pair'){$('out').innerHTML=table(tab);return}
+ const id=$('sensor').value
+ const tasks=data.monitoring_tasks.rows.filter(t=>t.device_id===id)
+ const rules=data.alarm_rules.rows.filter(r=>tasks.some(t=>t.task_id===r.task_id))
+ const events=data.alarm_events.rows.filter(e=>rules.some(r=>r.rule_id===e.rule_id))
+ const e=events[0]
+ const user=id=>data.users.rows.find(u=>u.user_id===id)?.username||id
+ const steps=[['触发','triggered_at'],['接手','confirmed_at'],['恢复','recovered_at'],['关闭','closed_at']]
+ const card=e?'<article><section><h2>MySQL · alarm_events　AL-'+String(e.event_id).padStart(4,'0')+' / '+esc(id)+'</h2>触发值 '+e.measured_value+' °C　上限 '+e.threshold_at_event+' °C</section><div class="grid">'+steps.map(([label,key])=>'<div class="'+changed('alarm_events',e,key)+'">'+label+'<small>'+key+'</small><strong>'+cell(key,e[key])+'</strong></div>').join('')+'</div><p>接手人　'+esc(user(e.confirmed_by)??'—')+'　　关闭人　'+esc(user(e.closed_by)??'—')+'　　处置备注　'+esc(e.handling_note||'—')+'</p></article>':'<article>当前结果中没有该测点的报警</article>'
+ $('out').innerHTML=card+table('iotdb',data.iotdb.rows.filter(r=>r.Device==='root.campus.'+id))+table('monitoring_tasks',tasks)+table('alarm_events',events)+table('alarm_rules',rules)
+}
+async function load(){
+ if(busy)return
+ const rev=revision;busy=true
+ try{
+ const ms=id=>$(id).value?Date.parse($(id).value+'+08:00'):0
+ const params=new URLSearchParams({device:tab==='pair'?($('sensor').value||'D002'):'',page,start:$('start').value&&['iotdb','pair'].includes(tab)?ms('start'):0,end:['iotdb','pair'].includes(tab)?ms('end'):0})
+ if(+params.get('end')&&+params.get('end')<=+params.get('start'))throw Error('range')
+ const r=await fetch('/data?'+params,{headers:{'X-Viewer':'lems'}})
+ if(!r.ok)throw Error()
+ const s=await r.text()
+ if(rev!==revision)return
+ if(s!==prev){
+ previous=prev?data:null
+ data=JSON.parse(s)
+ const old=$('sensor').value
+ $('sensor').replaceChildren(...data.devices.rows.map(d=>new Option(d.device_id+' · '+d.device_name,d.device_id)))
+ if(data.devices.rows.some(d=>d.device_id===(old||'D002')))$('sensor').value=old||'D002'
+ if(tab==='pair'&&$('sensor').value&&$('sensor').value!==params.get('device')){revision++;return}
+ render();prev=s
+ }
+ $('status').className='';$('status').textContent='● 双库已读取　'+new Date().toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai'})
+ }catch(e){$('status').className='fail';$('status').textContent=e.message==='range'?'结束时间须晚于开始时间':'读取失败 · 请检查容器，原数据可能已过期'}
+ finally{busy=false;if(rev!==revision)load()}
+}
+$('clear').onclick=()=>{$('start').value=$('end').value='';reset()}
+$('start').onchange=$('end').onchange=$('sensor').onchange=reset
+$('raw').onchange=render;$('refresh').onclick=load
+setInterval(()=>{if($('auto').checked&&!document.hidden)load()},3000)
+document.onvisibilitychange=()=>{if(!document.hidden&&$('auto').checked)load()}
+load()
+</script></html>

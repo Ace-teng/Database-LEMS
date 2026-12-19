@@ -140,6 +140,7 @@ def state(p=Depends(principal)):
             points=points,
             events=events,
             curveError=curve_error,
+            storageMode=("MySQL" if MYSQL else "SQLite") + (" + IoTDB" if IOT else ""),
             role="管理员" if p["user_role"] == "admin" else "教师",
         )
 

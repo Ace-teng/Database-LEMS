@@ -42,10 +42,11 @@ function draw() {
       name,
       type: 'line',
       yAxisIndex: i,
-      smooth: 0.28,
-      showSymbol: points.length === 1,
+      smooth: false,
+      clip: false,
+      showSymbol: true,
       symbol: 'circle',
-      symbolSize: 7,
+      symbolSize: 0,
       lineStyle: { color, width: 2.5 },
       itemStyle: { color },
       connectNulls: false,
@@ -56,14 +57,10 @@ function draw() {
         ]),
       },
       data: points.flatMap((p, k) => {
-        let data =
-          !i && p.temp > limit
-            ? {
-                value: [p.t, p.temp],
-                symbolSize: 7,
-                itemStyle: { color: '#ff7955', borderColor: '#fff', borderWidth: 1.5 },
-              }
-            : [p.t, p[key]]
+        // Keep isolated measurements visible without interpolating across outages.
+        const isolated = (!k || p.t - points[k-1].t > 120000) &&
+          (!points[k+1] || points[k+1].t - p.t > 120000)
+        const data = { value: [p.t,p[key]], symbolSize: isolated || points.length <= 12 ? 7 : 0 }
         return k > 0 && p.t - points[k - 1].t > 120000 ? [[p.t - 1, null], data] : [data]
       }),
       markPoint:
@@ -118,7 +115,7 @@ function draw() {
       xAxis: {
         type: 'time',
         minInterval: 60000,
-        min: Math.min(points[0]?.t, end - 60000),
+        min: points.length === 1 ? end - 60000 : points[0]?.t,
         max: end,
         splitNumber: host.value.clientWidth < 460 ? 4 : 7,
         axisLabel: {

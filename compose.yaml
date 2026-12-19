@@ -1,0 +1,92 @@
+name: lems
+services:
+  mysql:
+    image: mysql:8.0.43
+    environment:
+      MYSQL_DATABASE: lems
+      MYSQL_USER: lems
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?run sh deploy/setup.sh}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?run sh deploy/setup.sh}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/mysql/01_schema.sql:/docker-entrypoint-initdb.d/01.sql:ro
+      - ./database/mysql/number_1/01_init_data_tzt.sql:/docker-entrypoint-initdb.d/02.sql:ro
+      - ./database/mysql/number_2/01_init_wjy.sql:/docker-entrypoint-initdb.d/03.sql:ro
+      - ./database/mysql/number_3/01_报警初始化_zsy.sql:/docker-entrypoint-initdb.d/04.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u lems lems -e 'SELECT 1 FROM alarm_rules LIMIT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  iotdb:
+    image: apache/iotdb:1.3.7-standalone
+    environment:
+      enable_rest_service: "true"
+      dn_rpc_address: "0.0.0.0"
+      config_node_consensus_protocol_class: org.apache.iotdb.consensus.simple.SimpleConsensus
+      schema_region_consensus_protocol_class: org.apache.iotdb.consensus.simple.SimpleConsensus
+      data_region_consensus_protocol_class: org.apache.iotdb.consensus.simple.SimpleConsensus
+    volumes:
+      - iotdb_data:/iotdb/data
+      - iotdb_logs:/iotdb/logs
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:18080/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 35
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/api.Dockerfile
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    depends_on:
+      mysql: {condition: service_healthy}
+      iotdb: {condition: service_healthy}
+    environment:
+      VIEW_PORT: "${VIEW_PORT:-8012}"
+      LEMS_DB: mysql
+      LEMS_SEED: "0"
+      LEMS_ORIGINS: http://127.0.0.1:${WEB_PORT:-5173},http://localhost:${WEB_PORT:-5173}
+      MYSQL_HOST: mysql
+      MYSQL_DATABASE: lems
+      MYSQL_USER: lems
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      IOTDB_URL: http://iotdb:18080
+      IOTDB_USER: root
+      IOTDB_PASSWORD: root
+      LEMS_OWNER_PASSWORD: ${LEMS_OWNER_PASSWORD:?run sh deploy/setup.sh}
+      LEMS_TEACHER_PASSWORD: ${LEMS_TEACHER_PASSWORD:?run sh deploy/setup.sh}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/openapi.json')"]
+      interval: 5s
+      retries: 18
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    ports: ["127.0.0.1:${WEB_PORT:-5173}:80"]
+    depends_on:
+      backend: {condition: service_healthy}
+  viewer:
+    profiles: [viewer]
+    image: ${COMPOSE_PROJECT_NAME}-backend:latest
+    pull_policy: never
+    command: ["python", "-m", "uvicorn", "viewer:app", "--host", "0.0.0.0", "--port", "8012"]
+    ports: ["127.0.0.1:${VIEW_PORT:-8012}:8012"]
+    volumes:
+      - ./deploy/viewer.py:/app/viewer.py:ro
+      - ./deploy/viewer.html:/app/viewer.html:ro
+    environment:
+      VIEW_PORT: "${VIEW_PORT:-8012}"
+      LEMS_DB: mysql
+      MYSQL_HOST: mysql
+      MYSQL_DATABASE: lems
+      MYSQL_USER: lems
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      IOTDB_URL: http://iotdb:18080
+      IOTDB_USER: root
+      IOTDB_PASSWORD: root
+volumes:
+  mysql_data:
+  iotdb_data:
+  iotdb_logs:
