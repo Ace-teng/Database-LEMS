@@ -1,0 +1,6 @@
+D001 1440 paired samples, 0 events
+D002 1440 paired samples, 6 events
+D003 1440 paired samples, 4 events
+D004 1440 paired samples, 8 events
+D005 1440 paired samples, 2 events
+D006 1440 paired samples, 5 events

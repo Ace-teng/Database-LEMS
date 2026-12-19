@@ -1,0 +1,7 @@
+device_id,paired_readings,over_limit_points,events
+D001,1440,0,0
+D002,1440,24,6
+D003,1440,16,4
+D004,1440,32,8
+D005,1440,8,2
+D006,1440,20,5

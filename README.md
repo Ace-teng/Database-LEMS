@@ -1,8 +1,10 @@
 # LEMS · 校园实验室环境监测系统
 
+[全局测试材料与复核入口](docs/verification/) · [在线演示](https://ace-teng.github.io/Database-LEMS/) · [数据库脚本](database/) · [开发指南](guides/development-guide.pdf)
+
 教师交接时，室温可能已经正常，但前一次超限仍待核查。系统按连续超限时段建立事件，分别保存首次观测到恢复、人工确认和关闭的时间。MySQL 管理授权、设备、任务、规则及事件，Apache IoTDB 保存温湿度。数据均来自模拟采样。
 
-## 一、从空库复现报告附录
+## 一、从空库复现全天双库实验
 
 在含有 compose.yaml 的目录打开终端。已验证 macOS、Docker Desktop（Compose v2）、POSIX sh 和 OpenSSL。首次构建需联网。容器内为 Python 3.12、FastAPI、Node.js 22 构建的 Vue 3、Nginx、MySQL 8.0.43 及 Apache IoTDB 1.3.7。Python 依赖见 src/backend/requirements.txt，前端使用 src/frontend/package-lock.json 和 npm ci。无需在宿主机安装数据库。
 
@@ -36,7 +38,7 @@ Mac 也可运行 sh deploy/record.command 打开已初始化环境。重启不�
 
 ## 三、独立的七组边界测试
 
-报告第八章的七组实验使用另一项目 lems。在其空库依次执行以下命令，已有 D001 读数时不重复导入。
+七组边界实验使用另一项目 lems。在其空库依次执行以下命令，已有 D001 读数时不重复导入。
 
 ```sh
 sh deploy/setup.sh
@@ -55,4 +57,4 @@ docker compose up -d --no-deps viewer
 
 ## 五、小组分工
 
-田志腾负责用户、实验室、授权与设备设计，以及后端和部署整合。吴嘉莹负责监测任务、指标、时序建模和模拟采样。曾思瑶负责报警规则、事件、统计查询、索引对照及前端。各成员共同参与需求分析、整体建模与联调，详见项目设计报告。
+田志腾负责用户、实验室、授权与设备设计，以及后端和部署整合。吴嘉莹负责监测任务、指标、时序建模和模拟采样。曾思瑶负责报警规则、事件、统计查询、索引对照及前端。各成员共同参与需求分析、整体建模与联调。
