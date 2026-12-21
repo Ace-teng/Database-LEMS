@@ -1,4 +1,4 @@
-"""Deterministic one-day course dataset. Only runs against a fresh recording project."""
+"""Generate or resume the fixed daily dataset in the recording environment."""
 from concurrent.futures import ThreadPoolExecutor
 from math import sin, pi
 from datetime import datetime

@@ -1,5 +1,4 @@
--- Independent teaching schema only. Run ../01_schema.sql and
--- ../number_1/01_init_data_tzt.sql first. Never mix with API auto-seeding.
+-- 先执行 01_schema.sql 和 number_1/01_init_data_tzt.sql，关闭后端自动填充。
 SET NAMES utf8mb4;
 START TRANSACTION;
 SET @fresh = (SELECT COUNT(*) FROM devices)=0 AND (SELECT COUNT(*) FROM metrics)=0 AND (SELECT COUNT(*) FROM labs WHERE lab_code IN ('A101','A102','B201'))=3;

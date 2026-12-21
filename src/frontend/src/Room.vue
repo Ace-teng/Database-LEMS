@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 const props = defineProps(['devices', 'active', 'online'])
 defineEmits(['select'])
-// Isometric projection. Keep object edges aligned on the same grid.
 const project = (x, y, h = 0) => [200 + (x - y) * 0.93, 92 + (x + y) * 0.47 - h]
 const poly = (...a) => a.map((p) => project(...p).join(',')).join(' ')
 const faces = computed(() => {

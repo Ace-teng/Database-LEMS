@@ -1,4 +1,4 @@
--- Temporary example in the independent teaching schema. No historical samples.
+-- 仅在隔离库中使用无历史采样的测试设备。
 START TRANSACTION;
 INSERT INTO devices SELECT 'WJYTEST',lab_id,'临时测点',1 FROM labs WHERE lab_code='A101';
 INSERT INTO metrics VALUES(901,'light','光照度','lx');

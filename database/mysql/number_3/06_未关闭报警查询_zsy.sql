@@ -1,4 +1,4 @@
--- Parameter: authenticated user ID. Open work spans all time windows.
+-- 按登录用户编号查询全部未关闭事件，不限制触发时间。
 SELECT e.event_id, d.device_id, e.triggered_at, e.measured_value,
        e.threshold_at_event, e.recovered_at, a.username AS confirmed_by
 FROM alarm_events e

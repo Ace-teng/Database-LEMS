@@ -52,7 +52,7 @@ def principal(auth: HTTPAuthorizationCredentials | None = Depends(bearer)):
         )
         if result:
             return result
-        # Old demo keys have no directory rights and stop working after bootstrap.
+        # Legacy tokens cannot manage the directory or authenticate after bootstrap.
         if not db.one("SELECT 1 FROM auth_credentials LIMIT 1"):
             for env, uid, role in (
                 ("LEMS_ADMIN_TOKEN", 1, "admin"),

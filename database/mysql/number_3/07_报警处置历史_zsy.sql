@@ -1,4 +1,4 @@
--- Parameters: authenticated user ID, device ID.
+-- 参数依次为登录用户编号和设备编号。
 SELECT e.event_id, e.triggered_at, e.measured_value, e.threshold_at_event,
        a.username AS confirmed_by, b.username AS closed_by, e.handling_note
 FROM alarm_events e

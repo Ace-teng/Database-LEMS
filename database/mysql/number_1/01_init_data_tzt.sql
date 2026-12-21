@@ -1,5 +1,5 @@
--- 1 号独立 SQL 演示库。先执行 ../01_schema.sql，使用空库，勿与后端种子混用。
--- 同一演示库再次运行不覆盖已有账号、不重新授予撤回的权限。
+-- 在空库执行 01_schema.sql 后导入；请关闭后端自动填充。
+-- 重复执行保留现有账号及授权变更。
 SET NAMES utf8mb4;
 START TRANSACTION;
 SET @fresh = (SELECT COUNT(*) FROM users) = 0 AND (SELECT COUNT(*) FROM labs) = 0;

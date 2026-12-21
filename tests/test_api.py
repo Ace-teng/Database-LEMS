@@ -1,5 +1,3 @@
-"""Regression tests with an isolated schema per case."""
-
 from concurrent.futures import ThreadPoolExecutor
 
 from tests.db_case_tzt import DatabaseCase

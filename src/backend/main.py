@@ -1,4 +1,4 @@
-"""LEMS v0.1. Run with uvicorn src.backend.main:app from repository root."""
+"""LEMS monitoring and alarm API."""
 
 import os
 from contextlib import asynccontextmanager
@@ -308,7 +308,7 @@ def history(device_id: str, window=Depends(time_window), uid=Depends(user)):
 
 @app.get("/api/statistics/alarms")
 def alarm_counts(window=Depends(time_window), uid=Depends(user)):
-    # Keep devices without alarms. Count each event only at its trigger time.
+    # Count new events while retaining devices with zero alarms.
     with transaction() as db:
         return db.all(
             """

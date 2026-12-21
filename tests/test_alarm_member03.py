@@ -1,4 +1,3 @@
-"""Alarm regression cases using the shared temporary database fixture."""
 import sqlite3
 import pymysql
 

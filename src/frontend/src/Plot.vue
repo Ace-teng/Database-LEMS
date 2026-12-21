@@ -57,7 +57,7 @@ function draw() {
         ]),
       },
       data: points.flatMap((p, k) => {
-        // Keep isolated measurements visible without interpolating across outages.
+        // 断采区间不连线，孤立读数保留标记。
         const isolated = (!k || p.t - points[k-1].t > 120000) &&
           (!points[k+1] || points[k+1].t - p.t > 120000)
         const data = { value: [p.t,p[key]], symbolSize: isolated || points.length <= 12 ? 7 : 0 }
