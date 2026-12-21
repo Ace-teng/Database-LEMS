@@ -1,4 +1,3 @@
-"""Alarm regression cases using the shared temporary database fixture."""
 import sqlite3
 import pymysql
 
@@ -72,6 +71,10 @@ class AlarmTests(DatabaseCase):
             self.assertEqual([row[0] for row in query("06_未关闭报警查询_zsy", 2)], [2])
             rows = query("07_报警处置历史_zsy", 2, "D001")
             self.assertEqual([row[4:6] for row in rows], [("管理员", "管理员"), (None, None)])
+            self.assertEqual([row[0] for row in rows], [1, 2])
+            self.assertTrue(all(t is not None for t in rows[0][7:10]))
+            self.assertEqual(rows[1][7:10], (1797213900000, None, None))
+            self.assertEqual(query("07_报警处置历史_zsy", 2, "D004"), [])
             db.run("DELETE FROM user_labs WHERE user_id=2")
             self.assertEqual(query("07_报警处置历史_zsy", 2, "D001"), [])
             self.assertEqual(query("06_未关闭报警查询_zsy", 2), [])

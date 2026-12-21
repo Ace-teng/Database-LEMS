@@ -1,4 +1,4 @@
--- 仅在空事件的独立 SQL 展示库执行。模拟器生成轮禁止使用。
+-- 仅用于空事件表的独立演示库。采样回放时跳过。
 START TRANSACTION;
 SET @rule=(SELECT r.rule_id FROM alarm_rules r JOIN monitoring_tasks t ON r.task_id=t.task_id
  JOIN metrics m ON m.metric_id=t.metric_id WHERE t.device_id='D001' AND m.metric_code='temperature');

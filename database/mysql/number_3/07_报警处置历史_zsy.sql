@@ -1,6 +1,7 @@
--- Parameters: authenticated user ID, device ID.
+-- 参数顺序：用户编号、设备编号。
 SELECT e.event_id, e.triggered_at, e.measured_value, e.threshold_at_event,
-       a.username AS confirmed_by, b.username AS closed_by, e.handling_note
+       a.username AS confirmed_by, b.username AS closed_by, e.handling_note,
+       e.recovered_at, e.confirmed_at, e.closed_at
 FROM alarm_events e
 JOIN alarm_rules r ON r.rule_id=e.rule_id
 JOIN monitoring_tasks t ON t.task_id=r.task_id
