@@ -11,7 +11,7 @@ let sequence = 0
 function clearResult(unmount = false) {
   sequence++
   rows.value = null
-  // null 表示默认的最近记录。区间变动或请求失败时，不能把最近记录当作查询结果导出。
+  // null 显示最近记录，空数组禁用区间导出。
   if (!props.ranking) emit('history', unmount ? null : [])
 }
 onBeforeUnmount(() => clearResult(true))

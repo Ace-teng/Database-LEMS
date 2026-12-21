@@ -1,4 +1,4 @@
--- Parameters: authenticated user ID, inclusive start ms, exclusive end ms.
+-- 参数顺序：用户编号、开始时间（含）、结束时间（不含）。时间单位为毫秒。
 SELECT d.device_id, COUNT(e.event_id) AS new_events
 FROM devices d
 JOIN user_labs ul ON ul.lab_id=d.lab_id AND ul.user_id=?
